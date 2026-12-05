@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gran Rifa Navideña — Bicicleta Eléctrica</title>
+  <style>
+    :root {
+      --bg-noche-suave: #123626;
+      --bg-noche-profundo: #0b2318;
+      --bg-crema-3d: #fff9ee;
+      --bg-tarjeta: #ffffff;
+      --bg-suave: #f7efe0;
+      --rojo-3d: #c81e2b;
+      --rojo-oscuro-3d: #88101a;
+      --rojo-suave: #ffe9eb;
+      --verde-3d: #176b43;
+      --verde-oscuro-3d: #0d442a;
+      --verde-claro: #e4f6ec;
+      --dorado-3d: #eab308;
+      --dorado-brillo: #fde047;
+      --dorado-suave: #fef5d4;
+      --texto: #1b2420;
+      --texto-muted: #55635c;
+      --borde-3d: #decba8;
+      --reservado-bg: #fff2c6;
+      --reservado-borde: #d99b16;
+      --reservado-texto: #6b4400;
+      --pagado-bg: #dcf7e8;
+      --pagado-borde: #1f8a52;
+      --pagado-texto: #0f4e2d;
+      --libre-bg: #ffffff;
+      --libre-borde: #d6c5a5;
+      --libre-texto: #1b2420;
+      --radio-xl: 24px;
+      --radio-lg: 18px;
+      --radio-md: 13px;
+      --radio-sm: 10px;
+      --sombra-3d-tarjeta:
+        0 10px 24px rgba(11, 35, 24, 0.14),
+        0 4px 0 rgba(210, 186, 144, 0.55),
+        inset 0 2px 0 rgba(255, 255, 255, 0.9);
+      --sombra-3d-fuerte:
+        0 18px 38px rgba(10, 25, 18, 0.28),
+        0 6px 0 rgba(136, 16, 26, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--texto);
+      line-height: 1.45;
+      padding-bottom: 138px;
+      background-color: var(--bg-noche-suave);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(234, 179, 8, 0.24), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(200, 30, 43, 0.28), transparent 32%),
+        radial-gradient(circle at 50% 45%, rgba(23, 107, 67, 0.35), transparent 55%),
+        linear-gradient(180deg, #164430 0%, #103223 45%, #0c261b 100%);
+      background-attachment: fixed;
+    }
+
+    .guirnalda-top {
+      background: linear-gradient(180deg, #1f8656 0%, #145a39 100%);
+      border-bottom: 3px solid var(--dorado-3d);
+      padding: 8px 12px;
+      text-align: center;
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      box-shadow: 0 5px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .guirnalda-luces {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .foco-navidad {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .esfera-3d {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+      box-shadow: inset -2px -2px 4px rgba(0, 0, 0, 0.35), inset 2px 2px 3px rgba(255, 255, 255, 0.85), 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    .esfera-verde { background: #22c55e; }
+    .esfera-blanca { background: #ffffff; }
+    .esfera-roja { background: #ef4444; }
+    .esfera-dorada { background: #facc15; }
+
+    .contenedor {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .hero-navidad {
+      background: linear-gradient(145deg, #d62432 0%, #9b131e 55%, #125837 135%);
+      color: #ffffff;
+      padding: 24px 0 30px;
+      border-bottom: 4px solid var(--dorado-3d);
+      box-shadow: var(--sombra-3d-fuerte);
+    }
+
+    .hero-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .insignia-navidad {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1.5px solid rgba(253, 224, 71, 0.65);
+      color: #fffbeb;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    .estado-conexion {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(10, 25, 18, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .punto-vivo {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .hero-titulo {
+      margin: 0 0 8px;
+      font-size: clamp(1.65rem, 4.5vw, 2.45rem);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+      text-shadow: 0 3px 0 rgba(0, 0, 0, 0.28);
+    }
+
+    .hero-subtitulo {
+      margin: 0 0 14px;
+      color: #fff5f5;
+      font-size: 0.98rem;
+    }
+
+    .resumen-rapido-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .chip-dato {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
+      border-radius: var(--radio-md);
+      padding: 8px 13px;
+      font-size: 0.9rem;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+    }
+
+    .chip-dato strong {
+      color: var(--dorado-brillo);
+      font-size: 1.06rem;
+    }
+
+    .tarjeta-premio-foto {
+      background: linear-gradient(180deg, #ffffff 0%, #fff8eb 100%);
+      color: var(--texto);
+      border-radius: var(--radio-lg);
+      padding: 11px;
+      border: 3px solid var(--dorado-3d);
+      box-shadow:
+        0 14px 28px rgba(0, 0, 0, 0.32),
+        0 6px 0 #a16207;
+      transform: perspective(900px) rotateY(-1.5deg);
+    }
+
+    .marco-bici {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radio-md);
+      background: linear-gradient(180deg, #eefaf2 0%, #fff9eb 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border: 1px solid #e6d5b8;
+    }
+
+    .marco-bici img,
+    .marco-bici svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .marco-bici svg {
+      object-fit: contain;
+      padding: 8px;
+    }
+
+    .pie-premio-foto {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 6px 4px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--verde-3d);
+    }
+
+    .nav-secciones {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(16, 50, 35, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--dorado-3d);
+      padding: 9px 0;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
+    }
+
+    .nav-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      align-items: center;
+    }
+
+    .nav-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-link-btn {
+      flex: 0 0 auto;
+      background: linear-gradient(180deg, #ffffff 0%, #f3ead8 100%);
+      color: var(--texto);
+      border: 1.5px solid var(--borde-3d);
+      border-radius: 999px;
+      padding: 7px 14px;
+      min-height: 38px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.22);
+      transition: transform 0.12s ease, background-color 0.15s ease;
+    }
+
+    .nav-link-btn:active {
+      transform: translateY(2px);
+    }
+
+    .nav-link-btn:hover,
+    .nav-link-btn.activo {
+      background: linear-gradient(180deg, #228858 0%, #145c3a 100%);
+      border-color: var(--dorado-brillo);
+      color: #ffffff;
+    }
+
+    section.bloque {
+      padding: 22px 0 4px;
+    }
+
+    .tarjeta {
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg-crema-3d) 100%);
+      border: 2px solid var(--borde-3d);
+      border-top: 5px solid var(--rojo-3d);
+      border-radius: var(--radio-lg);
+      padding: 18px;
+      box-shadow: var(--sombra-3d-tarjeta);
+    }
+
+    .seccion-titulo {
+      margin: 0 0 4px;
+      font-size: 1.26rem;
+      color: var(--rojo-oscuro-3d);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+    }
+
+    .seccion-bajada {
+      margin: 0 0 14px;
+      color: var(--texto-muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 42px;
+      padding: 9px 15px;
+      border-radius: var(--radio-md);
+      border: none;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s ease, filter 0.15s ease;
+    }
+
+    .btn:hover {
+      filter: brightness(1.04);
+    }
+
+    .btn:active {
+      transform: translateY(2px);
+    }
+
+    .btn-rojo {
+      background: linear-gradient(180deg, #dc2634 0%, #9e1420 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #660b13;
+    }
+
+    .btn-verde {
+      background: linear-gradient(180deg, #1e8252 0%, #125435 100%);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #09331f;
+    }
+
+    .btn-dorado {
+      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      color: #1c1708;
+      box-shadow: 0 4px 0 #a16207;
+    }
+
+    .btn-suave {
+      background: linear-gradient(180deg, #ffffff 0%, #f2e8d5 100%);
+      color: var(--texto);
+      border: 1.5px solid var(--borde-3d);
+      box-shadow: 0 3px 0 #cbb896;
+    }
+
+    .btn-peligro {
+      background: linear-gradient(180deg, #ffe4e6 0%, #fecdd3 100%);
+      color: var(--rojo-oscuro-3d);
+      border: 1.5px solid #fda4af;
+      box-shadow: 0 3px 0 #e11d48;
+    }
+
+    .controles-seleccion {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 14px;
+      margin-bottom: 14px;
+    }
+
+    .campo-grupo {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .campo-grupo label {
+      font-size: 0.86rem;
+      font-weight: 800;
+      color: var(--texto);
+    }
+
+    .entrada,
+    .selector,
+    .textarea-campo {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 12px;
+      border-radius: var(--radio-md);
+      border: 1.5px solid var(--borde-3d);
+      background: #ffffff;
+      color: var(--texto);
+      font-family: inherit;
+      font-size: 0.94rem;
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+
+    .entrada:focus,
+    .selector:focus,
+    .textarea-campo:focus {
+      outline: none;
+      border-color: var(--verde-3d);
+      box-shadow: 0 0 0 3px rgba(23, 107, 67, 0.18);
+    }
+
+    .fila-rapida {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .filtros-estado {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .filtro-pill {
+      padding: 6px 13px;
+      min-height: 36px;
+      border-radius: 999px;
+      border: 1.5px solid var(--borde-3d);
+      background: var(--bg-suave);
+      color: var(--texto);
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 2px 0 #d5c3a2;
+    }
+
+    .filtro-pill.activo {
+      background: linear-gradient(180deg, #dc2634 0%, #9e1420 100%);
+      border-color: var(--rojo-oscuro-3d);
+      color: #ffffff;
+      box-shadow: 0 3px 0 #660b13;
+    }
+
+    .leyenda-grilla {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .leyenda-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .muestra-cuadro {
+      width: 15px;
+      height: 15px;
+      border-radius: 4px;
+      border: 1.5px solid transparent;
+    }
+
+    .m-libre { background: var(--libre-bg); border-color: var(--libre-borde); }
+    .m-sel { background: var(--rojo-3d); border-color: var(--rojo-oscuro-3d); }
+    .m-res { background: var(--reservado-bg); border-color: var(--reservado-borde); }
+    .m-pag { background: var(--pagado-bg); border-color: var(--pagado-borde); }
+
+    .grilla-numeros {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(96px, 1fr));
+      gap: 8px;
+    }
+
+    .num-btn {
+      min-height: 58px;
+      padding: 6px 5px;
+      border-radius: var(--radio-sm);
+      border: 1.5px solid var(--libre-borde);
+      background: linear-gradient(180deg, #ffffff 0%, #faf5eb 100%);
+      color: var(--libre-texto);
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      box-shadow: 0 3px 0 #d5c3a2;
+      transition: transform 0.1s ease, border-color 0.14s ease;
+    }
+
+    .num-btn:hover {
+      transform: translateY(-2px);
+      border-color: var(--dorado-3d);
+    }
+
+    .num-btn:active {
+      transform: translateY(1px);
+    }
+
+    .num-digito {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.98rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    .cartel-comprador-num {
+      width: 100%;
+      font-size: 0.7rem;
+      font-weight: 800;
+      line-height: 1.15;
+      padding: 2px 4px;
+      border-radius: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: center;
+    }
+
+    .num-btn.libre .cartel-comprador-num {
+      color: #84918b;
+      background: transparent;
+      font-weight: 600;
+    }
+
+    .num-btn.seleccionado {
+      background: linear-gradient(180deg, #dc2634 0%, #9b131e 100%);
+      border-color: var(--rojo-oscuro-3d);
+      color: #ffffff;
+      box-shadow: 0 4px 0 #660b13;
+    }
+
+    .num-btn.seleccionado .cartel-comprador-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .num-btn.reservado {
+      background: linear-gradient(180deg, #fff6d6 0%, #ffe8a3 100%);
+      border-color: var(--reservado-borde);
+      color: var(--reservado-texto);
+      box-shadow: 0 3px 0 #c98a0b;
+    }
+
+    .num-btn.reservado .cartel-comprador-num {
+      background: rgba(255, 255, 255, 0.68);
+      color: var(--reservado-texto);
+      border: 1px solid rgba(217, 155, 22, 0.55);
+    }
+
+    .num-btn.pagado {
+      background: linear-gradient(180deg, #e7faef 0%, #c6f0d8 100%);
+      border-color: var(--pagado-borde);
+      color: var(--pagado-texto);
+      box-shadow: 0 3px 0 #16653b;
+    }
+
+    .num-btn.pagado .cartel-comprador-num {
+      background: rgba(255, 255, 255, 0.72);
+      color: var(--pagado-texto);
+      border: 1px solid rgba(31, 138, 82, 0.45);
+    }
+
+    .num-btn.destacado-busqueda {
+      outline: 3px solid var(--dorado-3d);
+      outline-offset: 2px;
+    }
+
+    .consulta-tomado {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radio-md);
+      background: var(--dorado-suave);
+      border: 2px solid var(--dorado-3d);
+      display: none;
+      box-shadow: 0 4px 0 #c79814;
+    }
+
+    .consulta-tomado.visible {
+      display: block;
+    }
+
+    .consulta-cabecera {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .badges-numeros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .badge-num {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--borde-3d);
+    }
+
+    .carrito-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+
+    .seleccion-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      min-height: 44px;
+      padding: 10px;
+      border-radius: var(--radio-md);
+      background: var(--bg-suave);
+      border: 1.5px dashed var(--borde-3d);
+      margin: 10px 0 12px;
+    }
+
+    .chip-seleccionado {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(180deg, #dc2634 0%, #9b131e 100%);
+      color: #ffffff;
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 3px 0 #660b13;
+    }
+
+    .chip-quitar-x {
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      border: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      font-weight: 800;
+      font-size: 0.82rem;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .datos-pago-caja {
+      margin-top: 12px;
+      padding: 13px 14px;
+      border-radius: var(--radio-md);
+      background: linear-gradient(180deg, #ecfdf3 0%, #d8f3e3 100%);
+      border: 2px solid #7bc69d;
+      box-shadow: 0 3px 0 #3d9968;
+    }
+
+    .tabla-participantes-wrap {
+      overflow-x: auto;
+      margin-top: 12px;
+    }
+
+    table.tabla-participantes {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    table.tabla-participantes th,
+    table.tabla-participantes td {
+      text-align: left;
+      padding: 10px 11px;
+      border-bottom: 1px solid var(--borde-3d);
+      vertical-align: top;
+    }
+
+    table.tabla-participantes th {
+      background: var(--verde-claro);
+      color: var(--verde-3d);
+      font-weight: 800;
+    }
+
+    .etiqueta-estado {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .etiqueta-reservado {
+      background: var(--reservado-bg);
+      color: var(--reservado-texto);
+      border: 1px solid var(--reservado-borde);
+    }
+
+    .etiqueta-pagado {
+      background: var(--pagado-bg);
+      color: var(--pagado-texto);
+      border: 1px solid var(--pagado-borde);
+    }
+
+    .info-dos-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    footer.pie-sitio {
+      margin-top: 28px;
+      padding: 18px 0;
+      border-top: 3px solid var(--dorado-3d);
+      background: rgba(12, 38, 27, 0.92);
+      color: #e6f4ec;
+      font-size: 0.88rem;
+    }
+
+    .pie-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .barra-flotante {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 60;
+      background: linear-gradient(180deg, #ffffff 0%, #fff7e6 100%);
+      border-top: 3px solid var(--verde-3d);
+      box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.25);
+      padding: 10px 0;
+    }
+
+    .barra-flotante-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .barra-totales strong {
+      font-size: 1.2rem;
+      color: var(--rojo-3d);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(8, 20, 14, 0.68);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      overflow-y: auto;
+    }
+
+    .modal-backdrop.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: linear-gradient(180deg, #ffffff 0%, #fff9ee 100%);
+      border-radius: var(--radio-xl);
+      border: 3px solid var(--dorado-3d);
+      padding: 20px;
+      box-shadow: var(--sombra-3d-fuerte);
+    }
+
+    .aviso-revision {
+      background: var(--dorado-suave);
+      border: 1.5px solid var(--dorado-3d);
+      border-radius: var(--radio-md);
+      padding: 12px 14px;
+      font-size: 0.9rem;
+      margin: 12px 0;
+    }
+
+    .panel-dueno {
+      display: none;
+      margin-top: 24px;
+      background: linear-gradient(180deg, #ffffff 0%, #f4fbf7 100%);
+      border: 3px solid var(--verde-3d);
+      border-radius: var(--radio-xl);
+      padding: 20px;
+      box-shadow: var(--sombra-3d-fuerte);
+    }
+
+    .panel-dueno.abierto {
+      display: block;
+    }
+
+    .metricas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+      margin: 12px 0 18px;
+    }
+
+    .metrica-card {
+      background: var(--bg-suave);
+      border: 1.5px solid var(--borde-3d);
+      border-radius: var(--radio-md);
+      padding: 11px;
+      box-shadow: 0 3px 0 #d5c3a2;
+    }
+
+    .metrica-card span {
+      display: block;
+      font-size: 0.76rem;
+      color: var(--texto-muted);
+      font-weight: 800;
+    }
+
+    .metrica-card strong {
+      font-size: 1.2rem;
+      color: var(--verde-3d);
+    }
+
+    .subseccion-admin {
+      background: var(--bg-crema-3d);
+      border: 1.5px solid var(--borde-3d);
+      border-radius: var(--radio-lg);
+      padding: 15px;
+      margin-bottom: 16px;
+    }
+
+    .subseccion-admin h3 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      color: var(--rojo-oscuro-3d);
+    }
+
+    .grid-dos {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .pedido-item-admin {
+      background: #ffffff;
+      border: 1.5px solid var(--borde-3d);
+      border-radius: var(--radio-md);
+      padding: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: 0 3px 0 #e5d6ba;
+    }
+
+    .mensaje-sistema {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      font-weight: 800;
+      color: var(--verde-3d);
+      min-height: 20px;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid,
+      .controles-seleccion,
+      .carrito-grid,
+      .info-dos-col,
+      .grid-dos {
+        grid-template-columns: 1fr;
+      }
+
+      .tarjeta-premio-foto {
+        transform: none;
+      }
+
+      .grilla-numeros {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 6px;
+      }
+
+      .barra-flotante-inner .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="guirnalda-top" aria-hidden="true">
+    <div class="guirnalda-luces">
+      <span class="foco-navidad">
+        <span class="esfera-3d esfera-verde"></span>
+        <span class="esfera-3d esfera-blanca"></span>
+        <span class="esfera-3d esfera-roja"></span>
+        <span class="esfera-3d esfera-dorada"></span>
+      </span>
+      <span>🎄 ¡Feliz Navidad! Gran Rifa de Bicicleta Eléctrica 🎄</span>
+      <span class="foco-navidad">
+        <span class="esfera-3d esfera-dorada"></span>
+        <span class="esfera-3d esfera-roja"></span>
+        <span class="esfera-3d esfera-blanca"></span>
+        <span class="esfera-3d esfera-verde"></span>
+      </span>
+    </div>
+  </div>
+
+  <header class="hero-navidad" id="inicio">
+    <div class="contenedor">
+      <div class="hero-top">
+        <span class="insignia-navidad">🎄🌲 Rifa Navideña 3D · 000 al 999</span>
+        <span class="estado-conexion" id="estadoConexion">
+          <span class="punto-vivo"></span>
+          <span>Global en vivo</span>
+        </span>
+      </div>
+
+      <div class="hero-grid">
+        <div>
+          <h1 class="hero-titulo" id="tituloRifa">Rifa Navideña: Bicicleta Eléctrica</h1>
+          <p class="hero-subtitulo" id="descripcionRifa">
+            ¡Ganate esta bici eléctrica en Navidad! 1.000 números del 000 al 999.
+          </p>
+          <div class="resumen-rapido-chips">
+            <div class="chip-dato">Número: <strong id="precioNumeroChip">$5.000</strong></div>
+            <div class="chip-dato">Sorteo: <strong id="fechaSorteoChip">24 de diciembre</strong></div>
+          </div>
+          <div class="fila-rapida">
+            <a href="#seccion-numeros" class="btn btn-dorado">🎄 Elegir números</a>
+            <a href="#seccion-participantes" class="btn btn-suave">📋 Participantes</a>
+          </div>
+        </div>
+
+        <div class="tarjeta-premio-foto">
+          <div class="marco-bici" id="contenedorFotoPremio"></div>
+          <div class="pie-premio-foto">
+            <span id="leyendaPremio">🎄 Bicicleta Eléctrica</span>
+            <span id="contadorLibresHero">1.000 libres</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav-secciones" aria-label="Navegación de la rifa">
+    <div class="contenedor nav-scroll">
+      <a href="#seccion-numeros" class="nav-link-btn activo">🎄 Números</a>
+      <a href="#seccion-carrito" class="nav-link-btn">🛒 Mi pedido</a>
+      <a href="#seccion-participantes" class="nav-link-btn">📋 Participantes</a>
+      <a href="#seccion-reglas" class="nav-link-btn">🎁 Pago y sorteo</a>
+      <button type="button" class="nav-link-btn" id="btnAbrirPanelNav">🔐 Dueño</button>
+    </div>
+  </nav>
+
+  <main class="contenedor">
+    <section class="bloque" id="seccion-numeros">
+      <div class="tarjeta">
+        <h2 class="seccion-titulo">🎄 Elegí tus números (000 al 999)</h2>
+        <p class="seccion-bajada">
+          Tocá un número libre para sumarlo o usá el azar. En cada número tomado ves el nombre y apellido.
+        </p>
+
+        <div class="controles-seleccion">
+          <div class="campo-grupo">
+            <label for="buscadorNumeroGrilla">Buscar número (ej. 014, 418, 777)</label>
+            <div class="fila-rapida">
+              <input
+                type="text"
+                id="buscadorNumeroGrilla"
+                class="entrada"
+                maxlength="3"
+                inputmode="numeric"
+                placeholder="Ej. 418"
+                style="max-width: 130px;"
+              />
+              <button type="button" class="btn btn-verde" id="btnIrNumero">Ir</button>
+            </div>
+          </div>
+
+          <div class="campo-grupo">
+            <label for="cantidadAzarInput">Modo azar (números libres)</label>
+            <div class="fila-rapida">
+              <input
+                type="number"
+                id="cantidadAzarInput"
+                class="entrada"
+                min="1"
+                max="50"
+                value="3"
+                style="max-width: 90px;"
+              />
+              <button type="button" class="btn btn-dorado" id="btnElegirAzar">🎲 Azar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="filtros-estado" role="group" aria-label="Filtrar números">
+          <button type="button" class="filtro-pill activo" data-filtro="todos">Todos (1.000)</button>
+          <button type="button" class="filtro-pill" data-filtro="libre">Libres</button>
+          <button type="button" class="filtro-pill" data-filtro="reservado">Reservados</button>
+          <button type="button" class="filtro-pill" data-filtro="pagado">Pagados</button>
+        </div>
+
+        <div class="leyenda-grilla">
+          <span class="leyenda-item"><span class="muestra-cuadro m-libre"></span> Libre</span>
+          <span class="leyenda-item"><span class="muestra-cuadro m-sel"></span> Elegido</span>
+          <span class="leyenda-item"><span class="muestra-cuadro m-res"></span> Reservado</span>
+          <span class="leyenda-item"><span class="muestra-cuadro m-pag"></span> Pagado</span>
+        </div>
+
+        <div class="grilla-numeros" id="grillaNumeros" aria-live="polite"></div>
+
+        <div class="consulta-tomado" id="tarjetaConsultaTomado" aria-live="polite">
+          <div class="consulta-cabecera">
+            <strong id="consultaTitulo">Número consultado</strong>
+            <button type="button" class="btn btn-suave" id="btnCerrarConsulta" style="min-height: 32px; padding: 3px 10px; font-size: 0.8rem;">
+              Cerrar
+            </button>
+          </div>
+          <div id="consultaCuerpo" style="font-size: 0.9rem;"></div>
+          <div class="badges-numeros" id="consultaOtrosNumeros"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="seccion-carrito">
+      <div class="tarjeta">
+        <h2 class="seccion-titulo">🛒 Tu selección y datos</h2>
+        <p class="seccion-bajada">
+          Revisá tus números antes de enviar. Podés sacar cualquiera con la <strong>X</strong>.
+        </p>
+
+        <div class="carrito-grid">
+          <div>
+            <div class="fila-rapida" style="justify-content: space-between;">
+              <strong>Elegidos (<span id="contadorSeleccion">0</span>)</strong>
+              <button type="button" class="btn btn-peligro" id="btnLimpiarSeleccion" style="min-height: 34px; padding: 5px 11px; font-size: 0.82rem;">
+                Limpiar todo
+              </button>
+            </div>
+
+            <div class="seleccion-chips" id="listaSeleccionChips">
+              <span style="color: var(--texto-muted); font-size: 0.88rem;">Sin números elegidos.</span>
+            </div>
+
+            <div class="chip-dato" style="background: var(--bg-suave); border-color: var(--borde-3d); color: var(--texto);">
+              Total: <strong id="totalCarritoDisplay" style="color: var(--rojo-3d);">$0</strong>
+            </div>
+
+            <div class="datos-pago-caja" id="cajaMediosPago">
+              <strong style="color: var(--verde-3d);">💳 Datos de pago</strong>
+              <p style="margin: 6px 0; font-size: 0.88rem;">
+                <strong>Alias / CBU:</strong> <span id="textoAliasCbu">BICI.NAVIDAD.2026</span>
+                <button type="button" class="btn btn-suave" id="btnCopiarAlias" style="min-height: 30px; padding: 2px 9px; font-size: 0.78rem; margin-left: 6px;">
+                  Copiar
+                </button>
+              </p>
+              <p style="margin: 4px 0; font-size: 0.88rem;">
+                <strong>Titular:</strong> <span id="textoTitular">Organización Rifa Navideña</span>
+              </p>
+              <p style="margin: 4px 0 0; font-size: 0.85rem; color: var(--texto-muted);" id="textoInstruccionComprobante">
+                Mandá el comprobante por WhatsApp con tu nombre y números.
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <div class="campo-grupo" style="margin-bottom: 10px;">
+              <label for="compradorNombre">Nombre y Apellido *</label>
+              <input type="text" id="compradorNombre" class="entrada" placeholder="Ej. Lucía Fernández" />
+            </div>
+
+            <div class="campo-grupo" style="margin-bottom: 10px;">
+              <label for="compradorLocalidad">Localidad *</label>
+              <input type="text" id="compradorLocalidad" class="entrada" placeholder="Ej. Brandsen" />
+            </div>
+
+            <div class="campo-grupo" style="margin-bottom: 12px;">
+              <label for="compradorTelefono">Teléfono *</label>
+              <input type="tel" id="compradorTelefono" class="entrada" placeholder="Ej. 2223456789" />
+            </div>
+
+            <button type="button" class="btn btn-verde" id="btnAbrirRevisionWhatsapp" style="width: 100%; min-height: 46px;">
+              Reservar y enviar por WhatsApp
+            </button>
+            <div class="mensaje-sistema" id="mensajeFormularioCarrito" role="status" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="seccion-participantes">
+      <div class="tarjeta">
+        <h2 class="seccion-titulo">📋 Participantes y números</h2>
+        <p class="seccion-bajada">
+          Buscá por <strong>número</strong>, <strong>nombre y apellido</strong> o <strong>teléfono</strong>.
+        </p>
+
+        <div class="campo-grupo" style="max-width: 460px;">
+          <label for="buscadorParticipantes">Buscar participante o número</label>
+          <input
+            type="search"
+            id="buscadorParticipantes"
+            class="entrada"
+            placeholder="Ej. 045, Lucía, 2223..."
+          />
+        </div>
+
+        <div class="tabla-participantes-wrap">
+          <table class="tabla-participantes">
+            <thead>
+              <tr>
+                <th>Nombre y Apellido</th>
+                <th>Localidad</th>
+                <th>Teléfono</th>
+                <th>Números</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoTablaParticipantes">
+              <tr>
+                <td colspan="5" style="color: var(--texto-muted);">Cargando...</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="bloque" id="seccion-reglas">
+      <div class="tarjeta">
+        <h2 class="seccion-titulo">🎁 Sorteo y reglas</h2>
+        <div class="info-dos-col">
+          <div>
+            <strong>Sorteo</strong>
+            <p id="textoMecanismoSorteo" style="margin: 4px 0 0; color: var(--texto-muted); font-size: 0.9rem;">
+              Participan los números 000 al 999 en la fecha navideña indicada según el sorteo oficial informado.
+            </p>
+          </div>
+          <div>
+            <strong>Reglas</strong>
+            <p id="textoReglasRifa" style="margin: 4px 0 0; color: var(--texto-muted); font-size: 0.9rem;">
+              Se confirman al acreditar el pago. Los números sin pagar en el plazo acordado pueden liberarse.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel-dueno" id="panelOrganizador" aria-label="Panel del dueño">
+      <div class="consulta-cabecera" style="margin-bottom: 10px;">
+        <div>
+          <h2 class="seccion-titulo" style="margin: 0; color: var(--verde-3d);">🎄 Panel del Dueño</h2>
+          <p class="seccion-bajada" style="margin: 2px 0 0;">Ver compradores, agregar o quitar números y nombres, y editar la rifa.</p>
+        </div>
+        <button type="button" class="btn btn-suave" id="btnCerrarPanelDueno">Cerrar</button>
+      </div>
+
+      <div class="metricas-grid" id="metricasOrganizador">
+        <div class="metrica-card"><span>Libres</span><strong id="metLibres">1000</strong></div>
+        <div class="metrica-card"><span>Reservados</span><strong id="metReservados">0</strong></div>
+        <div class="metrica-card"><span>Pagados</span><strong id="metPagados">0</strong></div>
+        <div class="metrica-card"><span>Recaudado</span><strong id="metRecaudado">$0</strong></div>
+        <div class="metrica-card"><span>Pendiente</span><strong id="metPendiente">$0</strong></div>
+      </div>
+
+      <div class="subseccion-admin">
+        <h3>Listado completo detallado (000 al 999) y buscador del dueño</h3>
+        <p class="seccion-bajada" style="margin-bottom: 10px;">
+          Buscá por número, nombre, localidad o teléfono. Gestioná cada fila al toque.
+        </p>
+
+        <div class="grid-dos" style="margin-bottom: 10px;">
+          <div class="campo-grupo">
+            <label for="buscadorListadoDueno">Buscar número, nombre, localidad o teléfono</label>
+            <input
+              type="search"
+              id="buscadorListadoDueno"
+              class="entrada"
+              placeholder="Ej. 025, Pérez, Brandsen, 2223..."
+            />
+          </div>
+          <div class="campo-grupo">
+            <label for="filtroEstadoDueno">Filtrar estado</label>
+            <select id="filtroEstadoDueno" class="selector">
+              <option value="todos">Todos (1.000 números)</option>
+              <option value="ocupados">Solo ocupados (Reservados y Pagados)</option>
+              <option value="reservado">Solo reservados</option>
+              <option value="pagado">Solo pagados</option>
+              <option value="libre">Solo libres</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="tabla-participantes-wrap" style="max-height: 360px; overflow-y: auto; border: 1.5px solid var(--borde-3d); border-radius: var(--radio-md); background: #ffffff;">
+          <table class="tabla-participantes">
+            <thead>
+              <tr>
+                <th>N°</th>
+                <th>Estado</th>
+                <th>Nombre y Apellido</th>
+                <th>Localidad</th>
+                <th>Teléfono</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoListadoDetalladoDueno"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="subseccion-admin">
+        <h3>Compradores y control de números (pagar, quitar número o quitar nombre)</h3>
+        <p class="seccion-bajada" style="margin-bottom: 10px;">
+          Marcá <strong>Pagado</strong>, tocá <strong>Quitar número</strong> si no lo pagó o <strong>Quitar nombre</strong> para liberar todo lo de esa persona.
+        </p>
+        <div id="listaPedidosAdmin"></div>
+      </div>
+
+      <div class="subseccion-admin">
+        <h3>Agregar número o comprador</h3>
+        <div class="grid-dos">
+          <div class="campo-grupo">
+            <label for="manualNumeros">Números (ej. 012, 089)</label>
+            <input type="text" id="manualNumeros" class="entrada" placeholder="012, 089" />
+          </div>
+          <div class="campo-grupo">
+            <label for="manualEstado">Estado</label>
+            <select id="manualEstado" class="selector">
+              <option value="pagado">Pagado</option>
+              <option value="reservado">Reservado</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label for="manualNombre">Nombre y Apellido *</label>
+            <input type="text" id="manualNombre" class="entrada" placeholder="Nombre y Apellido" />
+          </div>
+          <div class="campo-grupo">
+            <label for="manualLocalidad">Localidad *</label>
+            <input type="text" id="manualLocalidad" class="entrada" placeholder="Localidad" />
+          </div>
+          <div class="campo-grupo">
+            <label for="manualTelefono">Teléfono *</label>
+            <input type="tel" id="manualTelefono" class="entrada" placeholder="Teléfono" />
+          </div>
+          <div class="campo-grupo" style="justify-content: flex-end;">
+            <button type="button" class="btn btn-verde" id="btnGuardarVentaManual">Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="subseccion-admin">
+        <h3>Configurar rifa y pago</h3>
+        <div class="grid-dos">
+          <div class="campo-grupo">
+            <label for="adminTituloRifa">Título</label>
+            <input type="text" id="adminTituloRifa" class="entrada" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminPrecioNumero">Precio por número ($)</label>
+            <input type="number" id="adminPrecioNumero" class="entrada" min="1" step="100" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminWhatsappDestino">WhatsApp (ej. 5492223000000)</label>
+            <input type="text" id="adminWhatsappDestino" class="entrada" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminFechaSorteo">Fecha / sorteo</label>
+            <input type="text" id="adminFechaSorteo" class="entrada" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminAliasCbu">Alias / CBU / CVU</label>
+            <input type="text" id="adminAliasCbu" class="entrada" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminTitularPago">Titular</label>
+            <input type="text" id="adminTitularPago" class="entrada" />
+          </div>
+          <div class="campo-grupo" style="grid-column: 1 / -1;">
+            <label for="adminInstruccionPago">Instrucción de comprobante</label>
+            <input type="text" id="adminInstruccionPago" class="entrada" />
+          </div>
+          <div class="campo-grupo" style="grid-column: 1 / -1;">
+            <label for="adminDescripcionRifa">Descripción del premio</label>
+            <textarea id="adminDescripcionRifa" class="textarea-campo" rows="2"></textarea>
+          </div>
+          <div class="campo-grupo" style="grid-column: 1 / -1;">
+            <label for="adminReglasRifa">Reglas</label>
+            <textarea id="adminReglasRifa" class="textarea-campo" rows="2"></textarea>
+          </div>
+          <div class="campo-grupo" style="grid-column: 1 / -1;">
+            <label for="adminFotoPremioInput">Foto del premio (se comprime sola)</label>
+            <input type="file" id="adminFotoPremioInput" accept="image/*" class="entrada" />
+          </div>
+        </div>
+
+        <div class="fila-rapida" style="margin-top: 12px;">
+          <button type="button" class="btn btn-rojo" id="btnGuardarConfigRifa">Guardar cambios</button>
+          <button type="button" class="btn btn-suave" id="btnExportarRespaldo">📋 Copiar respaldo</button>
+        </div>
+        <div class="mensaje-sistema" id="mensajePanelAdmin" role="status" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie-sitio">
+    <div class="contenedor pie-flex">
+      <span>🎄 Gran Rifa Navideña · 000 al 999</span>
+      <button type="button" class="btn btn-suave" id="btnAccesoOrganizadorFooter" style="min-height: 34px; padding: 5px 11px; font-size: 0.82rem;">
+        🔐 Dueño
+      </button>
+    </div>
+  </footer>
+
+  <div class="barra-flotante" id="barraFlotanteCarrito">
+    <div class="contenedor barra-flotante-inner">
+      <div class="barra-totales">
+        <span id="resumenBarraNums">0 elegidos</span> ·
+        <strong id="resumenBarraTotal">$0</strong>
+      </div>
+      <a href="#seccion-carrito" class="btn btn-rojo" id="btnIrACarritoFlotante">
+        Ver pedido
+      </a>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalRevisionWhatsapp" role="dialog" aria-modal="true" aria-labelledby="tituloModalRevision">
+    <div class="modal-caja">
+      <h2 id="tituloModalRevision" style="margin: 0 0 6px; color: var(--rojo-oscuro-3d);">Revisá tus números</h2>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--texto-muted);">
+        Confirmá que sean los números que vas a pagar para no ocupar lugares por error.
+      </p>
+
+      <div class="aviso-revision" id="detalleRevisionPedido"></div>
+
+      <div class="fila-rapida" style="justify-content: flex-end; margin-top: 12px;">
+        <button type="button" class="btn btn-suave" id="btnVolverRevisar">Volver</button>
+        <button type="button" class="btn btn-verde" id="btnConfirmarEnviarWhatsapp">Confirmar e ir a WhatsApp</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalClaveAdmin" role="dialog" aria-modal="true" aria-labelledby="tituloModalClave">
+    <div class="modal-caja" style="max-width: 390px;">
+      <h2 id="tituloModalClave" style="margin: 0 0 6px; color: var(--verde-3d);">🔐 Acceso Dueño</h2>
+      <p style="margin: 0 0 10px; font-size: 0.88rem; color: var(--texto-muted);">
+        Ingresá tu clave para administrar la rifa.
+      </p>
+      <div class="campo-grupo">
+        <label for="inputClaveOrganizador">Contraseña</label>
+        <input type="password" id="inputClaveOrganizador" class="entrada" placeholder="Tu clave" />
+      </div>
+      <div class="mensaje-sistema" id="errorClaveAdmin" style="color: var(--rojo-3d);"></div>
+      <div class="fila-rapida" style="justify-content: flex-end; margin-top: 10px;">
+        <button type="button" class="btn btn-suave" id="btnCancelarClave">Cancelar</button>
+        <button type="button" class="btn btn-verde" id="btnValidarClave">Entrar</button>
+      </div>
+    </div>
+    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+
+  <script>
+    (function () {
+      const FIREBASE_CONFIG = {
+        apiKey: "TU_API_KEY_AQUI",
+        authDomain: "tu-proyecto-rifa.firebaseapp.com",
+        databaseURL: "https://tu-proyecto-rifa-default-rtdb.firebaseio.com",
+        projectId: "tu-proyecto-rifa",
+        storageBucket: "tu-proyecto-rifa.appspot.com",
+        messagingSenderId: "000000000000",
+        appId: "1:000000000000:web:000000000000000000"
+      };
+
+      const DB_RUTA_BASE = "rifaNavidenaBici2026";
+      const ADMIN_PASSWORD = "C.F2026";
+      const LOCAL_FALLBACK_KEY = "rifa_navidena_bici_fallback_v1";
+
+      const CONFIG_INICIAL_RIFA = {
+        titulo: "Rifa Navideña: Bicicleta Eléctrica",
+        descripcion: "¡Ganate esta bici eléctrica en Navidad! 1.000 números del 000 al 999.",
+        precioNumero: 5000,
+        fechaSorteo: "24 de diciembre",
+        leyendaPremio: "🎄 Bicicleta Eléctrica 3D",
+        whatsappDestino: "5492223000000",
+        aliasCbu: "BICI.NAVIDAD.2026",
+        titularPago: "Organización Rifa Navideña",
+        instruccionComprobante: "Mandá el comprobante por WhatsApp con tu nombre y números.",
+        mecanismoSorteo: "Participan los números 000 al 999 en la fecha navideña indicada según el sorteo oficial informado.",
+        reglasRifa: "Se confirman al acreditar el pago. Los números sin pagar en el plazo acordado pueden liberarse.",
+        fotoPremio: "svg:bici-electrica"
+      };
+
+      const appStore = {
+        config: { ...CONFIG_INICIAL_RIFA },
+        numeros: {},
+        pedidos: {},
+        seleccionActual: [],
+        filtroEstado: "todos",
+        numeroDestacado: "",
+        panelDesbloqueado: false,
+        dbRef: null,
+        modoLocal: false,
+        hooksUI: {
+          onUpdate: null
+        }
+      };
+
+      function formatearTresDigitos(n) {
+        const num = Math.max(0, Math.min(999, parseInt(String(n).replace(/\D/g, ""), 10) || 0));
+        return String(num).padStart(3, "0");
+      }
+
+      function formatearPesos(monto) {
+        const valor = Math.round(Number(monto) || 0);
+        return "$" + valor.toLocaleString("es-AR");
+      }
+
+      function escaparHtml(texto) {
+        return String(texto || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function getSvgBicicletaNavidena() {
+        return `
+          <svg viewBox="0 0 360 205" width="360" height="205" aria-label="Bicicleta eléctrica 3D con arbolitos navideños">
+            <defs>
+              <linearGradient id="pinoGrad3d" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#259661" />
+                <stop offset="100%" stop-color="#114d31" />
+              </linearGradient>
+              <linearGradient id="rojoCuadro3d" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ef2d3b" />
+                <stop offset="100%" stop-color="#89101a" />
+              </linearGradient>
+            </defs>
+            <rect x="6" y="6" width="348" height="193" rx="16" fill="#fcf8ef" />
+            <polygon points="46,66 24,114 68,114" fill="url(#pinoGrad3d)" />
+            <polygon points="46,88 20,138 72,138" fill="url(#pinoGrad3d)" />
+            <rect x="41" y="138" width="10" height="14" rx="2" fill="#7c4a21" />
+            <circle cx="46" cy="60" r="5" fill="#facc15" />
+
+            <polygon points="314,66 292,114 336,114" fill="url(#pinoGrad3d)" />
+            <polygon points="314,88 288,138 340,138" fill="url(#pinoGrad3d)" />
+            <rect x="309" y="138" width="10" height="14" rx="2" fill="#7c4a21" />
+            <circle cx="314" cy="60" r="5" fill="#facc15" />
+
+            <path d="M14 158 Q105 140 185 158 T346 152 L346 190 L14 190 Z" fill="#e4f6ec" />
+
+            <ellipse cx="108" cy="162" rx="32" ry="6" fill="rgba(0,0,0,0.14)" />
+            <ellipse cx="252" cy="162" rx="32" ry="6" fill="rgba(0,0,0,0.14)" />
+            <circle cx="108" cy="130" r="33" fill="none" stroke="#1b2420" stroke-width="6" />
+            <circle cx="108" cy="130" r="8" fill="#eab308" />
+            <circle cx="252" cy="130" r="33" fill="none" stroke="#1b2420" stroke-width="6" />
+            <circle cx="252" cy="130" r="8" fill="#eab308" />
+
+            <path d="M108 130 L166 130 L216 78 L152 78 Z" fill="none" stroke="url(#rojoCuadro3d)" stroke-width="8" stroke-linejoin="round" />
+            <line x1="152" y1="78" x2="108" y2="130" stroke="url(#rojoCuadro3d)" stroke-width="7" />
+            <line x1="216" y1="78" x2="252" y2="130" stroke="url(#rojoCuadro3d)" stroke-width="7" />
+
+            <path d="M216 78 L207 54 L228 50" fill="none" stroke="#1b2420" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="137" y="70" width="30" height="9" rx="4" fill="#176b43" />
+            <rect x="152" y="99" width="44" height="16" rx="5" transform="rotate(-24 152 99)" fill="#176b43" stroke="#eab308" stroke-width="2.5" />
+          </svg>
+        `;
+      }
+
+      function renderizarFotoPremio() {
+        const cont = document.getElementById("contenedorFotoPremio");
+        if (!cont) return;
+        const foto = appStore.config.fotoPremio;
+        if (!foto || foto === "svg:bici-electrica") {
+          cont.innerHTML = getSvgBicicletaNavidena();
+        } else {
+          cont.innerHTML = `<img src="${foto}" alt="${escaparHtml(appStore.config.titulo)}" />`;
+        }
+      }
+
+      function crearMapaNumerosVacio() {
+        const mapa = {};
+        for (let i = 0; i < 1000; i++) {
+          const clave = formatearTresDigitos(i);
+          mapa[clave] = {
+            status: "libre",
+            nombre: "",
+            localidad: "",
+            telefono: "",
+            pedidoId: "",
+            actualizadoEn: ""
+          };
+        }
+        return mapa;
+      }
+
+      function normalizarEstado(rawNumbers) {
+        const base = crearMapaNumerosVacio();
+        if (!rawNumbers || typeof rawNumbers !== "object") return base;
+        Object.keys(rawNumbers).forEach((k) => {
+          const clave = formatearTresDigitos(k);
+          const item = rawNumbers[k] || {};
+          const st = ["libre", "reservado", "pagado"].includes(item.status) ? item.status : "libre";
+          base[clave] = {
+            status: st,
+            nombre: item.nombre || "",
+            localidad: item.localidad || "",
+            telefono: item.telefono || "",
+            pedidoId: item.pedidoId || "",
+            actualizadoEn: item.actualizadoEn || ""
+          };
+        });
+        return base;
+      }
+
+      function guardarFallbackLocal() {
+        try {
+          localStorage.setItem(
+            LOCAL_FALLBACK_KEY,
+            JSON.stringify({
+              config: appStore.config,
+              numeros: appStore.numeros,
+              pedidos: appStore.pedidos
+            })
+          );
+        } catch (e) {
+          // Ignorar error de cuota
+        }
+      }
+
+      function cargarFallbackLocal() {
+        try {
+          const raw = localStorage.getItem(LOCAL_FALLBACK_KEY);
+          if (!raw) return false;
+          const parsed = JSON.parse(raw);
+          if (parsed.config) appStore.config = { ...CONFIG_INICIAL_RIFA, ...parsed.config };
+          appStore.numeros = normalizarEstado(parsed.numeros);
+          appStore.pedidos = parsed.pedidos && typeof parsed.pedidos === "object" ? parsed.pedidos : {};
+          return true;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function actualizarEstadoConexionVisual(enVivo, textoExtra) {
+        const el = document.getElementById("estadoConexion");
+        if (!el) return;
+        const punto = el.querySelector(".punto-vivo");
+        const label = el.querySelector("span:last-child");
+        if (enVivo) {
+          if (punto) {
+            punto.style.background = "#4ade80";
+            punto.style.boxShadow = "0 0 8px #4ade80";
+          }
+          if (label) label.textContent = textoExtra || "Global en vivo";
+        } else {
+          if (punto) {
+            punto.style.background = "#facc15";
+            punto.style.boxShadow = "0 0 8px #facc15";
+          }
+          if (label) label.textContent = textoExtra || "Solo local";
+        }
+      }
+
+      function renderizarCabeceraYDatos() {
+        const cfg = appStore.config;
+        document.title = `${cfg.titulo} — 000 al 999`;
+        document.getElementById("tituloRifa").textContent = cfg.titulo;
+        document.getElementById("descripcionRifa").textContent = cfg.descripcion;
+        document.getElementById("precioNumeroChip").textContent = formatearPesos(cfg.precioNumero);
+        document.getElementById("fechaSorteoChip").textContent = cfg.fechaSorteo;
+        document.getElementById("leyendaPremio").textContent = cfg.leyendaPremio || "🎄 Bicicleta Eléctrica 3D";
+
+        document.getElementById("textoAliasCbu").textContent = cfg.aliasCbu || "-";
+        document.getElementById("textoTitular").textContent = cfg.titularPago || "-";
+        document.getElementById("textoInstruccionComprobante").textContent = cfg.instruccionComprobante || "";
+        document.getElementById("textoMecanismoSorteo").textContent = cfg.mecanismoSorteo || "";
+        document.getElementById("textoReglasRifa").textContent = cfg.reglasRifa || "";
+
+        let libres = 0;
+        for (let i = 0; i < 1000; i++) {
+          const c = formatearTresDigitos(i);
+          if (!appStore.numeros[c] || appStore.numeros[c].status === "libre") libres++;
+        }
+        document.getElementById("contadorLibresHero").textContent = `${libres.toLocaleString("es-AR")} libres`;
+
+        renderizarFotoPremio();
+      }
+
+      function renderizarGrillaNumeros() {
+        const grilla = document.getElementById("grillaNumeros");
+        if (!grilla) return;
+
+        const filtro = appStore.filtroEstado;
+        const fragment = document.createDocumentFragment();
+        let mostrados = 0;
+
+        for (let i = 0; i < 1000; i++) {
+          const clave = formatearTresDigitos(i);
+          const info = appStore.numeros[clave] || { status: "libre" };
+          const status = info.status || "libre";
+          const estaSeleccionado = appStore.seleccionActual.includes(clave);
+
+          if (filtro === "libre" && status !== "libre") continue;
+          if (filtro === "reservado" && status !== "reservado") continue;
+          if (filtro === "pagado" && status !== "pagado") continue;
+
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "num-btn";
+          btn.dataset.num = clave;
+          btn.id = `num-btn-${clave}`;
+
+          let cartelTexto = "Libre";
+          if (estaSeleccionado && status === "libre") {
+            btn.classList.add("seleccionado");
+            btn.setAttribute("aria-pressed", "true");
+            cartelTexto = "Elegido";
+          } else if (status === "reservado") {
+            btn.classList.add("reservado");
+            cartelTexto = info.nombre ? info.nombre.trim() : "Reservado";
+            btn.title = `${clave} · Reservado por ${cartelTexto}`;
+          } else if (status === "pagado") {
+            btn.classList.add("pagado");
+            cartelTexto = info.nombre ? info.nombre.trim() : "Pagado";
+            btn.title = `${clave} · Pagado por ${cartelTexto}`;
+          } else {
+            btn.classList.add("libre");
+            btn.setAttribute("aria-pressed", "false");
+          }
+
+          if (appStore.numeroDestacado === clave) {
+            btn.classList.add("destacado-busqueda");
+          }
+
+          btn.innerHTML = `
+            <span class="num-digito">${clave}</span>
+            <span class="cartel-comprador-num">${escaparHtml(cartelTexto)}</span>
+          `;
+
+          fragment.appendChild(btn);
+          mostrados++;
+        }
+
+        grilla.innerHTML = "";
+        if (mostrados === 0) {
+          grilla.innerHTML = `<p style="grid-column: 1 / -1; color: var(--texto-muted); margin: 8px 0;">Sin números en este filtro.</p>`;
+          return;
+        }
+        grilla.appendChild(fragment);
+      }
+
+      function mostrarConsultaNumeroTomado(clave) {
+        const tarjeta = document.getElementById("tarjetaConsultaTomado");
+        const titulo = document.getElementById("consultaTitulo");
+        const cuerpo = document.getElementById("consultaCuerpo");
+        const otrosCont = document.getElementById("consultaOtrosNumeros");
+        if (!tarjeta) return;
+
+        const info = appStore.numeros[clave];
+        if (!info || info.status === "libre") {
+          tarjeta.classList.remove("visible");
+          return;
+        }
+
+        const estadoTexto = info.status === "pagado" ? "PAGADO" : "RESERVADO";
+        titulo.textContent = `Número ${clave} — ${estadoTexto}`;
+
+        const nombre = info.nombre || "Sin nombre";
+        const localidad = info.localidad || "-";
+        const telefono = info.telefono || "-";
+
+        cuerpo.innerHTML = `
+          <div><strong>Nombre y Apellido:</strong> ${escaparHtml(nombre)}</div>
+          <div><strong>Localidad:</strong> ${escaparHtml(localidad)}</div>
+          <div><strong>Teléfono:</strong> ${escaparHtml(telefono)}</div>
+        `;
+
+        const telNormalizado = String(info.telefono || "").replace(/\D/g, "");
+        const mismosNumeros = [];
+        for (let i = 0; i < 1000; i++) {
+          const c = formatearTresDigitos(i);
+          const item = appStore.numeros[c];
+          if (!item || item.status === "libre") continue;
+          const itemTel = String(item.telefono || "").replace(/\D/g, "");
+          const coincideTel = telNormalizado && itemTel && telNormalizado === itemTel;
+          const coincideNombre =
+            !telNormalizado &&
+            info.nombre &&
+            String(item.nombre || "").trim().toLowerCase() === String(info.nombre).trim().toLowerCase();
+
+          if (coincideTel || coincideNombre) {
+            mismosNumeros.push({ num: c, status: item.status });
+          }
+        }
+
+        if (mismosNumeros.length > 0) {
+          otrosCont.innerHTML =
+            `<div style="width: 100%; font-size: 0.82rem; font-weight: 800; color: var(--verde-3d);">Números de ${escaparHtml(nombre)} (${mismosNumeros.length}):</div>` +
+            mismosNumeros
+              .map((m) => `<span class="badge-num">${m.num} (${m.status === "pagado" ? "Pagado" : "Reservado"})</span>`)
+              .join("");
+        } else {
+          otrosCont.innerHTML = "";
+        }
+
+        tarjeta.classList.add("visible");
+      }
+
+      function renderizarTodo() {
+        renderizarCabeceraYDatos();
+        renderizarGrillaNumeros();
+        if (typeof appStore.hooksUI.onUpdate === "function") {
+          appStore.hooksUI.onUpdate();
+        }
+      }
+
+      function alternarSeleccionNumero(clave) {
+        const num = formatearTresDigitos(clave);
+        const info = appStore.numeros[num] || { status: "libre" };
+
+        if (info.status !== "libre") {
+          mostrarConsultaNumeroTomado(num);
+          return;
+        }
+
+        const idx = appStore.seleccionActual.indexOf(num);
+        if (idx >= 0) {
+          appStore.seleccionActual.splice(idx, 1);
+        } else {
+          appStore.seleccionActual.push(num);
+          appStore.seleccionActual.sort();
+        }
+
+        renderizarTodo();
+      }
+
+      function seleccionarAlAzar(cantidadSolicitada) {
+        const cant = Math.max(1, Math.min(50, parseInt(cantidadSolicitada, 10) || 1));
+        const disponibles = [];
+        for (let i = 0; i < 1000; i++) {
+          const c = formatearTresDigitos(i);
+          const st = (appStore.numeros[c] && appStore.numeros[c].status) || "libre";
+          if (st === "libre" && !appStore.seleccionActual.includes(c)) {
+            disponibles.push(c);
+          }
+        }
+
+        const msg = document.getElementById("mensajeFormularioCarrito");
+        if (disponibles.length === 0) {
+          if (msg) msg.textContent = "No quedan números libres.";
+          return;
+        }
+
+        for (let i = disponibles.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [disponibles[i], disponibles[j]] = [disponibles[j], disponibles[i]];
+        }
+
+        const tomados = disponibles.slice(0, cant);
+        appStore.seleccionActual = [...new Set([...appStore.seleccionActual, ...tomados])].sort();
+        appStore.numeroDestacado = tomados[0] || "";
+
+        renderizarTodo();
+        if (msg) {
+          msg.textContent = `Sumados al azar (${tomados.length}): ${tomados.join(", ")}.`;
+        }
+      }
+
+      function inicializarFirebase() {
+        appStore.numeros = crearMapaNumerosVacio();
+        cargarFallbackLocal();
+
+        const configValida =
+          FIREBASE_CONFIG.apiKey &&
+          !FIREBASE_CONFIG.apiKey.includes("TU_API_KEY") &&
+          FIREBASE_CONFIG.databaseURL &&
+          !FIREBASE_CONFIG.databaseURL.includes("tu-proyecto-rifa");
+
+        if (!configValida || typeof firebase === "undefined") {
+          appStore.modoLocal = true;
+          actualizarEstadoConexionVisual(false, "Solo local (falta Firebase)");
+          renderizarTodo();
+          return;
+        }
+
+        try {
+          if (!firebase.apps.length) {
+            firebase.initializeApp(FIREBASE_CONFIG);
+          }
+          const db = firebase.database();
+          appStore.dbRef = db.ref(DB_RUTA_BASE);
+          appStore.modoLocal = false;
+          actualizarEstadoConexionVisual(true, "Global en vivo");
+
+          db.ref(".info/connected").on("value", (snap) => {
+            const conectado = Boolean(snap.val());
+            actualizarEstadoConexionVisual(
+              conectado,
+              conectado ? "Global en vivo" : "Reconectando..."
+            );
+          });
+
+          appStore.dbRef.child("config").on("value", (snap) => {
+            const val = snap.val();
+            if (val && typeof val === "object") {
+              appStore.config = { ...CONFIG_INICIAL_RIFA, ...val };
+              guardarFallbackLocal();
+              renderizarTodo();
+            } else {
+              appStore.dbRef.child("config").set(appStore.config).catch(() => {});
+            }
+          });
+
+          appStore.dbRef.child("numeros").on("value", (snap) => {
+            const val = snap.val();
+            appStore.numeros = normalizarEstado(val);
+            appStore.seleccionActual = appStore.seleccionActual.filter(
+              (num) => appStore.numeros[num] && appStore.numeros[num].status === "libre"
+            );
+            guardarFallbackLocal();
+            renderizarTodo();
+          });
+
+          appStore.dbRef.child("pedidos").on("value", (snap) => {
+            const val = snap.val();
+            appStore.pedidos = val && typeof val === "object" ? val : {};
+            guardarFallbackLocal();
+            renderizarTodo();
+          });
+        } catch (err) {
+          appStore.modoLocal = true;
+          actualizarEstadoConexionVisual(false, "Solo local");
+          renderizarTodo();
+        }
+      }
+
+      function enlazarEventosGrilla() {
+        document.getElementById("grillaNumeros").addEventListener("click", (e) => {
+          const btn = e.target.closest(".num-btn");
+          if (!btn) return;
+          alternarSeleccionNumero(btn.dataset.num);
+        });
+
+        document.getElementById("btnIrNumero").addEventListener("click", () => {
+          const input = document.getElementById("buscadorNumeroGrilla");
+          const limpio = String(input.value || "").replace(/\D/g, "");
+          if (!limpio) return;
+          const clave = formatearTresDigitos(limpio);
+          input.value = clave;
+          appStore.filtroEstado = "todos";
+          appStore.numeroDestacado = clave;
+          document.querySelectorAll(".filtro-pill").forEach((p) => {
+            p.classList.toggle("activo", p.dataset.filtro === "todos");
+          });
+          renderizarTodo();
+
+          const targetBtn = document.getElementById(`num-btn-${clave}`);
+          if (targetBtn) {
+            targetBtn.scrollIntoView({ behavior: "smooth", block: "center" });
+          }
+
+          const info = appStore.numeros[clave] || { status: "libre" };
+          if (info.status !== "libre") {
+            mostrarConsultaNumeroTomado(clave);
+          } else {
+            alternarSeleccionNumero(clave);
+          }
+        });
+
+        document.getElementById("buscadorNumeroGrilla").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            document.getElementById("btnIrNumero").click();
+          }
+        });
+
+        document.getElementById("btnElegirAzar").addEventListener("click", () => {
+          const cant = document.getElementById("cantidadAzarInput").value;
+          seleccionarAlAzar(cant);
+        });
+
+        document.querySelectorAll(".filtro-pill").forEach((pill) => {
+          pill.addEventListener("click", () => {
+            appStore.filtroEstado = pill.dataset.filtro || "todos";
+            document.querySelectorAll(".filtro-pill").forEach((p) => {
+              p.classList.toggle("activo", p === pill);
+            });
+            renderizarTodo();
+          });
+        });
+
+        document.getElementById("btnCerrarConsulta").addEventListener("click", () => {
+          document.getElementById("tarjetaConsultaTomado").classList.remove("visible");
+        });
+      }
+
+      window.__RIFA_APP__ = {
+        appStore,
+        ADMIN_PASSWORD,
+        DB_RUTA_BASE,
+        formatearTresDigitos,
+        formatearPesos,
+        escaparHtml,
+        guardarFallbackLocal,
+        renderizarTodo,
+        renderizarFotoPremio
+      };
+
+      inicializarFirebase();
+      enlazarEventosGrilla();
+    })();
+  </script>
+<script>
+    (function () {
+      const ref = window.__RIFA_APP__;
+      if (!ref) return;
+
+      const {
+        appStore,
+        ADMIN_PASSWORD,
+        DB_RUTA_BASE,
+        formatearTresDigitos,
+        formatearPesos,
+        escaparHtml,
+        guardarFallbackLocal,
+        renderizarTodo
+      } = ref;
+
+      let pedidoPendienteWhatsapp = null;
+
+      function calcularTotalSeleccion() {
+        const precio = Number(appStore.config.precioNumero) || 0;
+        return appStore.seleccionActual.length * precio;
+      }
+
+      function renderizarCarritoYBarra() {
+        const cant = appStore.seleccionActual.length;
+        const total = calcularTotalSeleccion();
+
+        document.getElementById("contadorSeleccion").textContent = String(cant);
+        document.getElementById("totalCarritoDisplay").textContent = formatearPesos(total);
+        document.getElementById("resumenBarraNums").textContent = `${cant} ${cant === 1 ? "elegido" : "elegidos"}`;
+        document.getElementById("resumenBarraTotal").textContent = formatearPesos(total);
+
+        const contChips = document.getElementById("listaSeleccionChips");
+        if (cant === 0) {
+          contChips.innerHTML = `<span style="color: var(--texto-muted); font-size: 0.88rem;">Sin números elegidos.</span>`;
+        } else {
+          contChips.innerHTML = appStore.seleccionActual
+            .map(
+              (num) => `
+                <span class="chip-seleccionado">
+                  <span>${num}</span>
+                  <button type="button" class="chip-quitar-x" data-quitar-num="${num}" title="Quitar ${num}" aria-label="Quitar número ${num}">×</button>
+                </span>
+              `
+            )
+            .join("");
+        }
+      }
+
+      function construirFilasParticipantes() {
+        const grupos = new Map();
+
+        for (let i = 0; i < 1000; i++) {
+          const clave = formatearTresDigitos(i);
+          const info = appStore.numeros[clave];
+          if (!info || info.status === "libre") continue;
+
+          const telLimpio = String(info.telefono || "").replace(/\D/g, "");
+          const nombreLimpio = String(info.nombre || "").trim().toLowerCase();
+          const claveGrupo = telLimpio || nombreLimpio || `num-${clave}`;
+
+          if (!grupos.has(claveGrupo)) {
+            grupos.set(claveGrupo, {
+              nombre: info.nombre || "Sin nombre",
+              localidad: info.localidad || "-",
+              telefono: info.telefono || "-",
+              numeros: [],
+              estados: new Set()
+            });
+          }
+
+          const g = grupos.get(claveGrupo);
+          g.numeros.push(clave);
+          g.estados.add(info.status);
+          if (info.nombre && g.nombre === "Sin nombre") g.nombre = info.nombre;
+          if (info.localidad && g.localidad === "-") g.localidad = info.localidad;
+          if (info.telefono && g.telefono === "-") g.telefono = info.telefono;
+        }
+
+        return Array.from(grupos.values()).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+      }
+
+      function renderizarTablaParticipantes() {
+        const tbody = document.getElementById("cuerpoTablaParticipantes");
+        if (!tbody) return;
+
+        const q = String(document.getElementById("buscadorParticipantes").value || "")
+          .trim()
+          .toLowerCase();
+
+        const filas = construirFilasParticipantes().filter((f) => {
+          if (!q) return true;
+          const numsStr = f.numeros.join(" ");
+          return (
+            f.nombre.toLowerCase().includes(q) ||
+            f.localidad.toLowerCase().includes(q) ||
+            f.telefono.toLowerCase().includes(q) ||
+            numsStr.includes(q)
+          );
+        });
+
+        if (filas.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="5" style="color: var(--texto-muted);">
+                ${q ? "No hay coincidencias." : "Todavía no hay participantes registrados."}
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filas
+          .map((f) => {
+            const tieneReservado = f.estados.has("reservado");
+            const tienePagado = f.estados.has("pagado");
+            let badgeHtml = `<span class="etiqueta-estado etiqueta-reservado">Reservado</span>`;
+            if (tienePagado && !tieneReservado) {
+              badgeHtml = `<span class="etiqueta-estado etiqueta-pagado">Pagado</span>`;
+            } else if (tienePagado && tieneReservado) {
+              badgeHtml =
+                `<span class="etiqueta-estado etiqueta-pagado">Pagado</span> ` +
+                `<span class="etiqueta-estado etiqueta-reservado">Reservado</span>`;
+            }
+
+            return `
+              <tr>
+                <td><strong>${escaparHtml(f.nombre)}</strong></td>
+                <td>${escaparHtml(f.localidad)}</td>
+                <td>${escaparHtml(f.telefono)}</td>
+                <td><span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 800;">${f.numeros.join(", ")}</span></td>
+                <td>${badgeHtml}</td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      async function persistirCambiosNumeros(actualizaciones, pedidoObj) {
+        for (const num of Object.keys(actualizaciones)) {
+          const nuevoDato = actualizaciones[num];
+          if (nuevoDato && nuevoDato.status === "reservado") {
+            const actual = appStore.numeros[num];
+            if (actual && actual.status !== "libre") {
+              throw new Error(`El número ${num} ya está ocupado.`);
+            }
+          }
+        }
+
+        if (appStore.dbRef && !appStore.modoLocal) {
+          const updatesMultiRuta = {};
+          Object.keys(actualizaciones).forEach((num) => {
+            updatesMultiRuta[`numeros/${num}`] = actualizaciones[num];
+          });
+          if (pedidoObj && pedidoObj.id) {
+            updatesMultiRuta[`pedidos/${pedidoObj.id}`] = pedidoObj;
+          }
+          await appStore.dbRef.update(updatesMultiRuta);
+        } else {
+          Object.keys(actualizaciones).forEach((num) => {
+            appStore.numeros[num] = actualizaciones[num];
+          });
+          if (pedidoObj && pedidoObj.id) {
+            appStore.pedidos[pedidoObj.id] = pedidoObj;
+          }
+          guardarFallbackLocal();
+          renderizarTodo();
+        }
+      }
+
+      function abrirCartelRevisionWhatsapp() {
+        const msgEl = document.getElementById("mensajeFormularioCarrito");
+        const nombre = String(document.getElementById("compradorNombre").value || "").trim();
+        const localidad = String(document.getElementById("compradorLocalidad").value || "").trim();
+        const telefono = String(document.getElementById("compradorTelefono").value || "").trim();
+
+        if (appStore.seleccionActual.length === 0) {
+          msgEl.textContent = "Elegí al menos un número.";
+          return;
+        }
+        if (!nombre) {
+          msgEl.textContent = "Ingresá tu Nombre y Apellido.";
+          document.getElementById("compradorNombre").focus();
+          return;
+        }
+        if (!localidad) {
+          msgEl.textContent = "Ingresá tu Localidad.";
+          document.getElementById("compradorLocalidad").focus();
+          return;
+        }
+        if (telefono.replace(/\D/g, "").length < 6) {
+          msgEl.textContent = "Ingresá un teléfono válido.";
+          document.getElementById("compradorTelefono").focus();
+          return;
+        }
+
+        const ocupados = appStore.seleccionActual.filter((n) => {
+          const st = (appStore.numeros[n] && appStore.numeros[n].status) || "libre";
+          return st !== "libre";
+        });
+        if (ocupados.length > 0) {
+          msgEl.textContent = `Ya ocupados: ${ocupados.join(", ")}. Sacalos para seguir.`;
+          return;
+        }
+
+        msgEl.textContent = "";
+        const total = calcularTotalSeleccion();
+        const cfg = appStore.config;
+
+        pedidoPendienteWhatsapp = {
+          numeros: [...appStore.seleccionActual],
+          nombre,
+          localidad,
+          telefono,
+          total
+        };
+
+        document.getElementById("detalleRevisionPedido").innerHTML = `
+          <div><strong>Nombre y Apellido:</strong> ${escaparHtml(nombre)}</div>
+          <div><strong>Localidad:</strong> ${escaparHtml(localidad)} · <strong>Tel:</strong> ${escaparHtml(telefono)}</div>
+          <div><strong>Números (${pedidoPendienteWhatsapp.numeros.length}):</strong> ${pedidoPendienteWhatsapp.numeros.join(", ")}</div>
+          <div><strong>Total:</strong> ${formatearPesos(total)}</div>
+          <hr style="border: 0; border-top: 1px solid var(--borde-3d); margin: 8px 0;" />
+          <div style="font-size: 0.84rem;">
+            <strong>Alias / CBU:</strong> ${escaparHtml(cfg.aliasCbu || "-")} · <strong>Titular:</strong> ${escaparHtml(cfg.titularPago || "-")}
+          </div>
+        `;
+
+        document.getElementById("modalRevisionWhatsapp").classList.add("abierto");
+      }
+
+      async function confirmarReservaEIrWhatsapp() {
+        if (!pedidoPendienteWhatsapp) return;
+
+        const btnConfirmar = document.getElementById("btnConfirmarEnviarWhatsapp");
+        const msgEl = document.getElementById("mensajeFormularioCarrito");
+        btnConfirmar.disabled = true;
+
+        try {
+          const ahoraIso = new Date().toISOString();
+          const pedidoId = `ped_${Date.now()}`;
+          const { numeros, nombre, localidad, telefono, total } = pedidoPendienteWhatsapp;
+
+          const actualizaciones = {};
+          numeros.forEach((num) => {
+            actualizaciones[num] = {
+              status: "reservado",
+              nombre,
+              localidad,
+              telefono,
+              pedidoId,
+              actualizadoEn: ahoraIso
+            };
+          });
+
+          const pedidoObj = {
+            id: pedidoId,
+            nombre,
+            localidad,
+            telefono,
+            numeros,
+            total,
+            estadoPago: "pendiente",
+            creadoEn: ahoraIso
+          };
+
+          await persistirCambiosNumeros(actualizaciones, pedidoObj);
+
+          appStore.seleccionActual = [];
+          pedidoPendienteWhatsapp = null;
+          document.getElementById("modalRevisionWhatsapp").classList.remove("abierto");
+          renderizarTodo();
+
+          const cfg = appStore.config;
+          const telDestino = String(cfg.whatsappDestino || "").replace(/\D/g, "");
+          const textoWhatsapp = [
+            `🎄 *Reserva Rifa Navideña — ${cfg.titulo}*`,
+            `👤 *Nombre y Apellido:* ${nombre}`,
+            `📍 *Localidad:* ${localidad}`,
+            `📞 *Teléfono:* ${telefono}`,
+            `🎟️ *Números (${numeros.length}):* ${numeros.join(", ")}`,
+            `💰 *Total:* ${formatearPesos(total)}`,
+            `💳 *Alias / CBU:* ${cfg.aliasCbu || "-"} (${cfg.titularPago || "-"})`
+          ].join("\n");
+
+          const urlWa = telDestino
+            ? `https://wa.me/${telDestino}?text=${encodeURIComponent(textoWhatsapp)}`
+            : `https://wa.me/?text=${encodeURIComponent(textoWhatsapp)}`;
+
+          msgEl.textContent = "¡Números reservados! Abriendo WhatsApp...";
+          window.open(urlWa, "_blank", "noopener,noreferrer");
+        } catch (err) {
+          document.getElementById("modalRevisionWhatsapp").classList.remove("abierto");
+          msgEl.textContent = err && err.message ? err.message : "No se pudo completar la reserva.";
+          renderizarTodo();
+        } finally {
+          btnConfirmar.disabled = false;
+        }
+      }
+
+      function abrirModalClave() {
+        document.getElementById("inputClaveOrganizador").value = "";
+        document.getElementById("errorClaveAdmin").textContent = "";
+        document.getElementById("modalClaveAdmin").classList.add("abierto");
+        setTimeout(() => document.getElementById("inputClaveOrganizador").focus(), 50);
+      }
+
+      function validarClaveAdmin() {
+        const claveIngresada = String(document.getElementById("inputClaveOrganizador").value || "");
+        if (claveIngresada === ADMIN_PASSWORD) {
+          appStore.panelDesbloqueado = true;
+          document.getElementById("modalClaveAdmin").classList.remove("abierto");
+          const panel = document.getElementById("panelOrganizador");
+          panel.classList.add("abierto");
+          renderizarTodo();
+          panel.scrollIntoView({ behavior: "smooth", block: "start" });
+        } else {
+          document.getElementById("errorClaveAdmin").textContent = "Contraseña incorrecta.";
+        }
+      }
+
+      function enlazarEventosCarritoYModales() {
+        document.getElementById("listaSeleccionChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-quitar-num]");
+          if (!btn) return;
+          const num = btn.dataset.quitarNum;
+          appStore.seleccionActual = appStore.seleccionActual.filter((n) => n !== num);
+          renderizarTodo();
+        });
+
+        document.getElementById("btnLimpiarSeleccion").addEventListener("click", () => {
+          appStore.seleccionActual = [];
+          renderizarTodo();
+        });
+
+        document.getElementById("btnAbrirRevisionWhatsapp").addEventListener("click", abrirCartelRevisionWhatsapp);
+
+        document.getElementById("btnVolverRevisar").addEventListener("click", () => {
+          pedidoPendienteWhatsapp = null;
+          document.getElementById("modalRevisionWhatsapp").classList.remove("abierto");
+        });
+
+        document.getElementById("btnConfirmarEnviarWhatsapp").addEventListener("click", confirmarReservaEIrWhatsapp);
+
+        document.getElementById("buscadorParticipantes").addEventListener("input", renderizarTablaParticipantes);
+
+        document.getElementById("btnAbrirPanelNav").addEventListener("click", () => {
+          if (appStore.panelDesbloqueado) {
+            const panel = document.getElementById("panelOrganizador");
+            panel.classList.add("abierto");
+            renderizarTodo();
+            panel.scrollIntoView({ behavior: "smooth", block: "start" });
+          } else {
+            abrirModalClave();
+          }
+        });
+
+        document.getElementById("btnAccesoOrganizadorFooter").addEventListener("click", abrirModalClave);
+
+        document.getElementById("btnCancelarClave").addEventListener("click", () => {
+          document.getElementById("modalClaveAdmin").classList.remove("abierto");
+        });
+
+        document.getElementById("btnValidarClave").addEventListener("click", validarClaveAdmin);
+
+        document.getElementById("inputClaveOrganizador").addEventListener("keydown", (e) => {
+          if (e.key === "Enter") {
+            e.preventDefault();
+            validarClaveAdmin();
+          }
+        });
+
+        document.querySelectorAll(".nav-link-btn[href^='#']").forEach((link) => {
+          link.addEventListener("click", () => {
+            document.querySelectorAll(".nav-link-btn").forEach((el) => el.classList.remove("activo"));
+            link.classList.add("activo");
+          });
+        });
+      }
+
+      ref.persistirCambiosNumeros = persistirCambiosNumeros;
+      appStore.hooksUI.onUpdate = function () {
+        renderizarCarritoYBarra();
+        renderizarTablaParticipantes();
+        if (typeof ref.renderizarPanelDueno === "function") {
+          ref.renderizarPanelDueno();
+        }
+      };
+
+      enlazarEventosCarritoYModales();
+      renderizarTodo();
+    })();
+  </script>
+  <script>
+    (function () {
+      const ref = window.__RIFA_APP__;
+      if (!ref) return;
+
+      const {
+        appStore,
+        formatearTresDigitos,
+        formatearPesos,
+        escaparHtml,
+        guardarFallbackLocal,
+        renderizarTodo,
+        persistirCambiosNumeros
+      } = ref;
+
+      const estiloPanelDueno = document.createElement("style");
+      estiloPanelDueno.id = "estilo-panel-dueno-3d";
+      estiloPanelDueno.textContent = `
+        #panelOrganizador.panel-dueno {
+          background: linear-gradient(180deg, #10243e 0%, #0b1829 100%);
+          color: #f1f5f9;
+          border: 4px solid #38bdf8;
+          border-top: 8px solid #facc15;
+          border-radius: 22px;
+          padding: 20px;
+          box-shadow: 0 20px 44px rgba(2, 8, 23, 0.55);
+        }
+        #panelOrganizador .seccion-bajada {
+          color: #cbd5e1;
+        }
+        #panelOrganizador .metrica-card {
+          background: #172e4d;
+          border: 1.5px solid #335c8d;
+          box-shadow: 0 3px 0 #091322;
+        }
+        #panelOrganizador .metrica-card span {
+          color: #93c5fd;
+        }
+        #panelOrganizador .metrica-card strong {
+          color: #fde047;
+        }
+        #panelOrganizador .subseccion-admin {
+          background: #132742;
+          border: 1.5px solid #2e537d;
+          border-radius: 16px;
+        }
+        #panelOrganizador .subseccion-admin h3 {
+          color: #fde047;
+        }
+        #panelOrganizador .campo-grupo label {
+          color: #e2e8f0;
+        }
+        #panelOrganizador .entrada,
+        #panelOrganizador .selector,
+        #panelOrganizador .textarea-campo {
+          background: #0d1d33;
+          color: #f8fafc;
+          border-color: #3b6696;
+        }
+        #panelOrganizador .pedido-item-admin {
+          background: #193254;
+          border-color: #3b6696;
+          box-shadow: 0 3px 0 #091322;
+          color: #f1f5f9;
+        }
+        #panelOrganizador .tabla-participantes-wrap {
+          background: #0d1d33 !important;
+          border-color: #38bdf8 !important;
+        }
+        #panelOrganizador table.tabla-participantes th {
+          background: #18355c;
+          color: #fde047;
+          border-bottom-color: #38bdf8;
+        }
+        #panelOrganizador table.tabla-participantes td {
+          color: #f1f5f9;
+          border-bottom-color: #23426b;
+        }
+        #panelOrganizador .mensaje-sistema {
+          color: #4ade80;
+        }
+      `;
+      if (!document.getElementById(estiloPanelDueno.id)) {
+        document.head.appendChild(estiloPanelDueno);
+      }
+
+      function ocultarPanelDueno() {
+        appStore.panelDesbloqueado = false;
+        const panel = document.getElementById("panelOrganizador");
+        if (panel) {
+          panel.classList.remove("abierto");
+        }
+      }
+
+      function calcularMetricas() {
+        let libres = 0;
+        let reservados = 0;
+        let pagados = 0;
+        const precio = Number(appStore.config.precioNumero) || 0;
+
+        for (let i = 0; i < 1000; i++) {
+          const c = formatearTresDigitos(i);
+          const st = (appStore.numeros[c] && appStore.numeros[c].status) || "libre";
+          if (st === "libre") libres++;
+          else if (st === "reservado") reservados++;
+          else if (st === "pagado") pagados++;
+        }
+
+        return {
+          libres,
+          reservados,
+          pagados,
+          recaudado: pagados * precio,
+          pendiente: reservados * precio
+        };
+      }
+
+      function agruparCompradoresAdmin() {
+        const mapa = new Map();
+
+        for (let i = 0; i < 1000; i++) {
+          const num = formatearTresDigitos(i);
+          const info = appStore.numeros[num];
+          if (!info || info.status === "libre") continue;
+
+          const telNorm = String(info.telefono || "").replace(/\D/g, "");
+          const nomNorm = String(info.nombre || "").trim().toLowerCase();
+          const clave = telNorm || nomNorm || `solo-${num}`;
+
+          if (!mapa.has(clave)) {
+            mapa.set(clave, {
+              clave,
+              nombre: info.nombre || "Sin nombre",
+              localidad: info.localidad || "-",
+              telefono: info.telefono || "-",
+              items: []
+            });
+          }
+
+          mapa.get(clave).items.push({
+            num,
+            status: info.status
+          });
+        }
+
+        return Array.from(mapa.values()).sort((a, b) => a.nombre.localeCompare(b.nombre, "es"));
+      }
+
+      function renderizarListadoDetalladoDueno() {
+        if (!appStore.panelDesbloqueado) return;
+        const tbody = document.getElementById("cuerpoListadoDetalladoDueno");
+        if (!tbody) return;
+
+        const qInput = document.getElementById("buscadorListadoDueno");
+        const fSelect = document.getElementById("filtroEstadoDueno");
+        const q = String(qInput ? qInput.value : "").trim().toLowerCase();
+        const filtro = fSelect ? fSelect.value : "todos";
+
+        const filasHtml = [];
+        for (let i = 0; i < 1000; i++) {
+          const num = formatearTresDigitos(i);
+          const info = appStore.numeros[num] || {
+            status: "libre",
+            nombre: "",
+            localidad: "",
+            telefono: ""
+          };
+          const st = info.status || "libre";
+
+          if (filtro === "ocupados" && st === "libre") continue;
+          if (filtro === "reservado" && st !== "reservado") continue;
+          if (filtro === "pagado" && st !== "pagado") continue;
+          if (filtro === "libre" && st !== "libre") continue;
+
+          if (q) {
+            const coincide =
+              num.includes(q) ||
+              String(info.nombre || "").toLowerCase().includes(q) ||
+              String(info.localidad || "").toLowerCase().includes(q) ||
+              String(info.telefono || "").toLowerCase().includes(q) ||
+              st.includes(q);
+            if (!coincide) continue;
+          }
+
+          let badge = `<span style="color: #94a3b8; font-weight: 700;">Libre</span>`;
+          if (st === "reservado") {
+            badge = `<span class="etiqueta-estado etiqueta-reservado">Reservado</span>`;
+          } else if (st === "pagado") {
+            badge = `<span class="etiqueta-estado etiqueta-pagado">Pagado</span>`;
+          }
+
+          const botonesAccion =
+            st === "libre"
+              ? `<span style="color: #94a3b8; font-size: 0.78rem;">-</span>`
+              : `
+                <div class="fila-rapida" style="gap: 5px;">
+                  ${
+                    st !== "pagado"
+                      ? `<button type="button" class="btn btn-verde" data-admin-marcar-pagado-num="${num}" style="min-height: 26px; padding: 2px 8px; font-size: 0.74rem;">Pagado</button>`
+                      : ""
+                  }
+                  <button type="button" class="btn btn-dorado" data-admin-reemplazar-num="${num}" style="min-height: 26px; padding: 2px 8px; font-size: 0.74rem;">Reemplazar</button>
+                  <button type="button" class="btn btn-peligro" data-admin-quitar-num="${num}" style="min-height: 26px; padding: 2px 8px; font-size: 0.74rem;">Descartar</button>
+                </div>
+              `;
+
+          filasHtml.push(`
+            <tr>
+              <td><strong style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #fde047;">${num}</strong></td>
+              <td>${badge}</td>
+              <td>${escaparHtml(info.nombre || "-")}</td>
+              <td>${escaparHtml(info.localidad || "-")}</td>
+              <td>${escaparHtml(info.telefono || "-")}</td>
+              <td>${botonesAccion}</td>
+            </tr>
+          `);
+        }
+
+        if (filasHtml.length === 0) {
+          tbody.innerHTML = `
+            <tr>
+              <td colspan="6" style="color: #cbd5e1; text-align: center; padding: 16px;">
+                No hay números que coincidan con ese filtro o búsqueda.
+              </td>
+            </tr>
+          `;
+          return;
+        }
+
+        tbody.innerHTML = filasHtml.join("");
+      }
+
+      function renderizarPanelDueno() {
+        const panel = document.getElementById("panelOrganizador");
+        if (!appStore.panelDesbloqueado) {
+          if (panel) panel.classList.remove("abierto");
+          return;
+        }
+        if (panel) panel.classList.add("abierto");
+
+        const m = calcularMetricas();
+        document.getElementById("metLibres").textContent = String(m.libres);
+        document.getElementById("metReservados").textContent = String(m.reservados);
+        document.getElementById("metPagados").textContent = String(m.pagados);
+        document.getElementById("metRecaudado").textContent = formatearPesos(m.recaudado);
+        document.getElementById("metPendiente").textContent = formatearPesos(m.pendiente);
+
+        const listaAdmin = document.getElementById("listaPedidosAdmin");
+        const compradores = agruparCompradoresAdmin();
+
+        if (compradores.length === 0) {
+          listaAdmin.innerHTML = `<p style="color: #cbd5e1; font-size: 0.9rem;">No hay compradores cargados todavía.</p>`;
+        } else {
+          listaAdmin.innerHTML = compradores
+            .map((comp) => {
+              const numsChipsHtml = comp.items
+                .map((it) => {
+                  const esPagado = it.status === "pagado";
+                  const clasePill = esPagado ? "etiqueta-pagado" : "etiqueta-reservado";
+                  const textoEstado = esPagado ? "Pagado" : "Reservado";
+
+                  return `
+                    <span style="display: inline-flex; align-items: center; gap: 5px; background: #0f2138; border: 1px solid #3b6696; border-radius: 999px; padding: 3px 8px; font-size: 0.82rem; color: #f8fafc;">
+                      <strong style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; color: #fde047;">${it.num}</strong>
+                      <span class="etiqueta-estado ${clasePill}" style="padding: 1px 6px; font-size: 0.7rem;">${textoEstado}</span>
+                      ${
+                        !esPagado
+                          ? `<button type="button" class="btn btn-verde" data-admin-marcar-pagado-num="${it.num}" style="min-height: 24px; padding: 1px 7px; font-size: 0.72rem;">Pagado</button>`
+                          : ""
+                      }
+                      <button type="button" class="btn btn-peligro" data-admin-quitar-num="${it.num}" style="min-height: 24px; padding: 1px 7px; font-size: 0.72rem;">Quitar número</button>
+                    </span>
+                  `;
+                })
+                .join("");
+
+              const tienePendientes = comp.items.some((it) => it.status !== "pagado");
+              const numsCsv = comp.items.map((it) => it.num).join(",");
+
+              return `
+                <div class="pedido-item-admin">
+                  <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap;">
+                    <div>
+                      <strong style="color: #ffffff;">${escaparHtml(comp.nombre)}</strong>
+                      <div style="font-size: 0.84rem; color: #cbd5e1;">
+                        ${escaparHtml(comp.localidad)} · Tel: ${escaparHtml(comp.telefono)} · ${comp.items.length} ${comp.items.length === 1 ? "número" : "números"}
+                      </div>
+                    </div>
+                    <div class="fila-rapida">
+                      ${
+                        tienePendientes
+                          ? `<button type="button" class="btn btn-verde" data-admin-pagar-todo="${numsCsv}" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem;">Marcar todos pagados</button>`
+                          : ""
+                      }
+                      <button type="button" class="btn btn-peligro" data-admin-quitar-nombre="${numsCsv}" data-nombre-persona="${escaparHtml(comp.nombre)}" style="min-height: 32px; padding: 4px 10px; font-size: 0.78rem;">Quitar nombre</button>
+                    </div>
+                  </div>
+                  <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px;">
+                    ${numsChipsHtml}
+                  </div>
+                </div>
+              `;
+            })
+            .join("");
+        }
+
+        const cfg = appStore.config;
+        const activeId = document.activeElement ? document.activeElement.id : "";
+        const campos = {
+          adminTituloRifa: cfg.titulo || "",
+          adminPrecioNumero: cfg.precioNumero || 5000,
+          adminWhatsappDestino: cfg.whatsappDestino || "",
+          adminFechaSorteo: cfg.fechaSorteo || "",
+          adminAliasCbu: cfg.aliasCbu || "",
+          adminTitularPago: cfg.titularPago || "",
+          adminInstruccionPago: cfg.instruccionComprobante || "",
+          adminDescripcionRifa: cfg.descripcion || "",
+          adminReglasRifa: cfg.reglasRifa || ""
+        };
+        Object.keys(campos).forEach((id) => {
+          const el = document.getElementById(id);
+          if (el && activeId !== id) {
+            el.value = campos[id];
+          }
+        });
+
+        renderizarListadoDetalladoDueno();
+      }
+
+      async function cambiarEstadoNumeroAdmin(num, nuevoStatus) {
+        const clave = formatearTresDigitos(num);
+        const actual = appStore.numeros[clave] || {
+          status: "libre",
+          nombre: "",
+          localidad: "",
+          telefono: "",
+          pedidoId: ""
+        };
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+
+        try {
+          if (nuevoStatus === "libre") {
+            await persistirCambiosNumeros({
+              [clave]: {
+                status: "libre",
+                nombre: "",
+                localidad: "",
+                telefono: "",
+                pedidoId: "",
+                actualizadoEn: new Date().toISOString()
+              }
+            });
+            msgAdmin.textContent = `Número ${clave} descartado y liberado.`;
+          } else {
+            await persistirCambiosNumeros({
+              [clave]: {
+                ...actual,
+                status: nuevoStatus,
+                actualizadoEn: new Date().toISOString()
+              }
+            });
+            msgAdmin.textContent = `Número ${clave} marcado como ${nuevoStatus}.`;
+          }
+        } catch (err) {
+          msgAdmin.textContent = err && err.message ? err.message : "Error al actualizar.";
+        }
+      }
+
+      async function reemplazarNumeroAdmin(numOrigen) {
+        const origen = formatearTresDigitos(numOrigen);
+        const actual = appStore.numeros[origen];
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+
+        if (!actual || actual.status === "libre") {
+          msgAdmin.textContent = `El número ${origen} está libre.`;
+          return;
+        }
+
+        const ingresado = window.prompt(
+          `Reemplazar el número ${origen} (${actual.nombre || "Sin nombre"}) por qué número libre (000 al 999)?`
+        );
+        if (ingresado === null) return;
+
+        const limpio = String(ingresado || "").replace(/\D/g, "");
+        if (!limpio) {
+          msgAdmin.textContent = "Ingresá un número válido del 000 al 999.";
+          return;
+        }
+
+        const destino = formatearTresDigitos(limpio);
+        if (destino === origen) {
+          msgAdmin.textContent = `Elegí un número distinto a ${origen}.`;
+          return;
+        }
+
+        const estadoDestino = (appStore.numeros[destino] && appStore.numeros[destino].status) || "libre";
+        if (estadoDestino !== "libre") {
+          msgAdmin.textContent = `El número ${destino} ya está ocupado.`;
+          return;
+        }
+
+        const ahora = new Date().toISOString();
+        try {
+          await persistirCambiosNumeros({
+            [destino]: {
+              ...actual,
+              actualizadoEn: ahora
+            },
+            [origen]: {
+              status: "libre",
+              nombre: "",
+              localidad: "",
+              telefono: "",
+              pedidoId: "",
+              actualizadoEn: ahora
+            }
+          });
+          msgAdmin.textContent = `Número ${origen} reemplazado por ${destino} (${actual.nombre || "Comprador"}).`;
+        } catch (err) {
+          msgAdmin.textContent = err && err.message ? err.message : "No se pudo reemplazar el número.";
+        }
+      }
+
+      async function marcarVariosPagadosAdmin(listaNums) {
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+        const ahora = new Date().toISOString();
+        const updates = {};
+
+        listaNums.forEach((n) => {
+          const clave = formatearTresDigitos(n);
+          const actual = appStore.numeros[clave];
+          if (actual && actual.status !== "libre") {
+            updates[clave] = {
+              ...actual,
+              status: "pagado",
+              actualizadoEn: ahora
+            };
+          }
+        });
+
+        try {
+          await persistirCambiosNumeros(updates);
+          msgAdmin.textContent = `Marcados como pagados: ${listaNums.join(", ")}.`;
+        } catch (err) {
+          msgAdmin.textContent = err && err.message ? err.message : "Error al marcar pagados.";
+        }
+      }
+
+      async function quitarNombreYLiberarNumerosAdmin(listaNums, nombrePersona) {
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+        const ahora = new Date().toISOString();
+        const updates = {};
+
+        listaNums.forEach((n) => {
+          const clave = formatearTresDigitos(n);
+          updates[clave] = {
+            status: "libre",
+            nombre: "",
+            localidad: "",
+            telefono: "",
+            pedidoId: "",
+            actualizadoEn: ahora
+          };
+        });
+
+        try {
+          await persistirCambiosNumeros(updates);
+          msgAdmin.textContent = `Se quitó a ${nombrePersona || "el comprador"} y se liberaron: ${listaNums.join(", ")}.`;
+        } catch (err) {
+          msgAdmin.textContent = err && err.message ? err.message : "Error al quitar nombre.";
+        }
+      }
+
+      function parsearListaNumerosManual(texto) {
+        const partes = String(texto || "")
+          .split(/[\s,;]+/)
+          .map((s) => s.replace(/\D/g, ""))
+          .filter(Boolean);
+        const unicos = new Set();
+        partes.forEach((p) => {
+          const n = parseInt(p, 10);
+          if (!Number.isNaN(n) && n >= 0 && n <= 999) {
+            unicos.add(formatearTresDigitos(n));
+          }
+        });
+        return Array.from(unicos).sort();
+      }
+
+      async function guardarVentaManual() {
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+        const nums = parsearListaNumerosManual(document.getElementById("manualNumeros").value);
+        const status = document.getElementById("manualEstado").value === "reservado" ? "reservado" : "pagado";
+        const nombre = String(document.getElementById("manualNombre").value || "").trim();
+        const localidad = String(document.getElementById("manualLocalidad").value || "").trim();
+        const telefono = String(document.getElementById("manualTelefono").value || "").trim();
+
+        if (nums.length === 0) {
+          msgAdmin.textContent = "Ingresá al menos un número válido (000 al 999).";
+          return;
+        }
+        if (!nombre || !localidad || telefono.replace(/\D/g, "").length < 6) {
+          msgAdmin.textContent = "Completá Nombre y Apellido, Localidad y Teléfono.";
+          return;
+        }
+
+        const ahora = new Date().toISOString();
+        const pedidoId = `manual_${Date.now()}`;
+        const updates = {};
+
+        nums.forEach((clave) => {
+          updates[clave] = {
+            status,
+            nombre,
+            localidad,
+            telefono,
+            pedidoId,
+            actualizadoEn: ahora
+          };
+        });
+
+        const precio = Number(appStore.config.precioNumero) || 0;
+        const pedidoObj = {
+          id: pedidoId,
+          nombre,
+          localidad,
+          telefono,
+          numeros: nums,
+          total: nums.length * precio,
+          estadoPago: status === "pagado" ? "pagado" : "pendiente",
+          creadoEn: ahora
+        };
+
+        try {
+          await persistirCambiosNumeros(updates, pedidoObj);
+          document.getElementById("manualNumeros").value = "";
+          document.getElementById("manualNombre").value = "";
+          document.getElementById("manualLocalidad").value = "";
+          document.getElementById("manualTelefono").value = "";
+          appStore.seleccionActual = appStore.seleccionActual.filter((n) => !nums.includes(n));
+          renderizarTodo();
+          msgAdmin.textContent = `Agregados (${status}): ${nums.join(", ")}.`;
+          ocultarPanelDueno();
+        } catch (err) {
+          msgAdmin.textContent = err && err.message ? err.message : "No se pudo guardar.";
+        }
+      }
+
+      function comprimirImagenDataUrl(file, maxAncho, calidad) {
+        return new Promise((resolve, reject) => {
+          const reader = new FileReader();
+          reader.onload = (ev) => {
+            const img = new Image();
+            img.onload = () => {
+              let ancho = img.width;
+              let alto = img.height;
+              if (ancho > maxAncho) {
+                alto = Math.round((alto * maxAncho) / ancho);
+                ancho = maxAncho;
+              }
+              const canvas = document.createElement("canvas");
+              canvas.width = ancho;
+              canvas.height = alto;
+              const ctx = canvas.getContext("2d");
+              ctx.drawImage(img, 0, 0, ancho, alto);
+              resolve(canvas.toDataURL("image/jpeg", calidad));
+            };
+            img.onerror = reject;
+            img.src = ev.target.result;
+          };
+          reader.onerror = reject;
+          reader.readAsDataURL(file);
+        });
+      }
+
+      async function guardarConfiguracionRifa() {
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+        const nuevaConfig = {
+          ...appStore.config,
+          titulo: String(document.getElementById("adminTituloRifa").value || "").trim() || "Rifa Navideña: Bicicleta Eléctrica",
+          precioNumero: Math.max(1, Number(document.getElementById("adminPrecioNumero").value) || 5000),
+          whatsappDestino: String(document.getElementById("adminWhatsappDestino").value || "").trim(),
+          fechaSorteo: String(document.getElementById("adminFechaSorteo").value || "").trim(),
+          aliasCbu: String(document.getElementById("adminAliasCbu").value || "").trim(),
+          titularPago: String(document.getElementById("adminTitularPago").value || "").trim(),
+          instruccionComprobante: String(document.getElementById("adminInstruccionPago").value || "").trim(),
+          descripcion: String(document.getElementById("adminDescripcionRifa").value || "").trim(),
+          reglasRifa: String(document.getElementById("adminReglasRifa").value || "").trim()
+        };
+
+        const archivoFoto = document.getElementById("adminFotoPremioInput").files[0];
+        if (archivoFoto) {
+          try {
+            nuevaConfig.fotoPremio = await comprimirImagenDataUrl(archivoFoto, 720, 0.76);
+          } catch (e) {
+            msgAdmin.textContent = "No se pudo procesar la foto.";
+            return;
+          }
+        }
+
+        try {
+          if (appStore.dbRef && !appStore.modoLocal) {
+            await appStore.dbRef.child("config").set(nuevaConfig);
+          } else {
+            appStore.config = nuevaConfig;
+            guardarFallbackLocal();
+            renderizarTodo();
+          }
+          document.getElementById("adminFotoPremioInput").value = "";
+          msgAdmin.textContent = "Cambios guardados.";
+          ocultarPanelDueno();
+        } catch (err) {
+          msgAdmin.textContent = "Error al guardar configuración.";
+        }
+      }
+
+      function copiarRespaldoJson() {
+        const msgAdmin = document.getElementById("mensajePanelAdmin");
+        const payload = JSON.stringify(
+          {
+            exportadoEn: new Date().toISOString(),
+            config: appStore.config,
+            numeros: appStore.numeros,
+            pedidos: appStore.pedidos
+          },
+          null,
+          2
+        );
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard
+            .writeText(payload)
+            .then(() => {
+              msgAdmin.textContent = "Respaldo copiado al portapapeles.";
+            })
+            .catch(() => {
+              msgAdmin.textContent = "No se pudo copiar automáticamente.";
+            });
+        } else {
+          msgAdmin.textContent = "Copia no disponible en este navegador.";
+        }
+      }
+
+      function enlazarEventosAdmin() {
+        document.getElementById("btnCerrarPanelDueno").addEventListener("click", ocultarPanelDueno);
+
+        document.getElementById("btnCopiarAlias").addEventListener("click", () => {
+          const alias = document.getElementById("textoAliasCbu").textContent || "";
+          if (navigator.clipboard && alias && alias !== "-") {
+            navigator.clipboard.writeText(alias).catch(() => {});
+          }
+        });
+
+        const buscadorDuenoEl = document.getElementById("buscadorListadoDueno");
+        const filtroDuenoEl = document.getElementById("filtroEstadoDueno");
+        const tbodyDuenoEl = document.getElementById("cuerpoListadoDetalladoDueno");
+
+        if (buscadorDuenoEl) {
+          buscadorDuenoEl.addEventListener("input", renderizarListadoDetalladoDueno);
+        }
+        if (filtroDuenoEl) {
+          filtroDuenoEl.addEventListener("change", renderizarListadoDetalladoDueno);
+        }
+        if (tbodyDuenoEl) {
+          tbodyDuenoEl.addEventListener("click", (e) => {
+            const btnPagar = e.target.closest("[data-admin-marcar-pagado-num]");
+            if (btnPagar) {
+              cambiarEstadoNumeroAdmin(btnPagar.dataset.adminMarcarPagadoNum, "pagado");
+              return;
+            }
+            const btnReemplazar = e.target.closest("[data-admin-reemplazar-num]");
+            if (btnReemplazar) {
+              reemplazarNumeroAdmin(btnReemplazar.dataset.adminReemplazarNum);
+              return;
+            }
+            const btnDescartar = e.target.closest("[data-admin-quitar-num]");
+            if (btnDescartar) {
+              cambiarEstadoNumeroAdmin(btnDescartar.dataset.adminQuitarNum, "libre");
+            }
+          });
+        }
+
+        document.getElementById("listaPedidosAdmin").addEventListener("click", (e) => {
+          const btnPagarNum = e.target.closest("[data-admin-marcar-pagado-num]");
+          if (btnPagarNum) {
+            cambiarEstadoNumeroAdmin(btnPagarNum.dataset.adminMarcarPagadoNum, "pagado");
+            return;
+          }
+
+          const btnQuitarNum = e.target.closest("[data-admin-quitar-num]");
+          if (btnQuitarNum) {
+            cambiarEstadoNumeroAdmin(btnQuitarNum.dataset.adminQuitarNum, "libre");
+            return;
+          }
+
+          const btnPagarTodo = e.target.closest("[data-admin-pagar-todo]");
+          if (btnPagarTodo) {
+            const nums = String(btnPagarTodo.dataset.adminPagarTodo || "")
+              .split(",")
+              .filter(Boolean);
+            marcarVariosPagadosAdmin(nums);
+            return;
+          }
+
+          const btnQuitarNombre = e.target.closest("[data-admin-quitar-nombre]");
+          if (btnQuitarNombre) {
+            const nums = String(btnQuitarNombre.dataset.adminQuitarNombre || "")
+              .split(",")
+              .filter(Boolean);
+            const persona = btnQuitarNombre.dataset.nombrePersona || "";
+            quitarNombreYLiberarNumerosAdmin(nums, persona);
+          }
+        });
+
+        document.getElementById("btnGuardarVentaManual").addEventListener("click", guardarVentaManual);
+        document.getElementById("btnGuardarConfigRifa").addEventListener("click", guardarConfiguracionRifa);
+        document.getElementById("btnExportarRespaldo").addEventListener("click", copiarRespaldoJson);
+      }
+
+      ref.renderizarPanelDueno = renderizarPanelDueno;
+      enlazarEventosAdmin();
+      ocultarPanelDueno();
+      renderizarPanelDueno();
+    })();
+  </script>
+</body>
+</html>
