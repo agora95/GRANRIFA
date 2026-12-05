@@ -20,6 +20,11 @@
       --dorado-3d: #eab308;
       --dorado-brillo: #fde047;
       --dorado-suave: #fef5d4;
+      --hero-grad-1: #d62432;
+      --hero-grad-2: #9b131e;
+      --hero-grad-3: #125837;
+      --guirnalda-grad-1: #1f8656;
+      --guirnalda-grad-2: #145a39;
       --texto: #1b2420;
       --texto-muted: #55635c;
       --borde-3d: #decba8;
@@ -64,12 +69,12 @@
         radial-gradient(circle at 12% 10%, rgba(234, 179, 8, 0.24), transparent 28%),
         radial-gradient(circle at 88% 12%, rgba(200, 30, 43, 0.28), transparent 32%),
         radial-gradient(circle at 50% 45%, rgba(23, 107, 67, 0.35), transparent 55%),
-        linear-gradient(180deg, #164430 0%, #103223 45%, #0c261b 100%);
+        linear-gradient(180deg, var(--bg-noche-suave) 0%, var(--bg-noche-profundo) 100%);
       background-attachment: fixed;
     }
 
     .guirnalda-top {
-      background: linear-gradient(180deg, #1f8656 0%, #145a39 100%);
+      background: linear-gradient(180deg, var(--guirnalda-grad-1) 0%, var(--guirnalda-grad-2) 100%);
       border-bottom: 3px solid var(--dorado-3d);
       padding: 8px 12px;
       text-align: center;
@@ -114,7 +119,7 @@
     }
 
     .hero-navidad {
-      background: linear-gradient(145deg, #d62432 0%, #9b131e 55%, #125837 135%);
+      background: linear-gradient(145deg, var(--hero-grad-1) 0%, var(--hero-grad-2) 55%, var(--hero-grad-3) 135%);
       color: #ffffff;
       padding: 24px 0 30px;
       border-bottom: 4px solid var(--dorado-3d);
@@ -302,7 +307,7 @@
 
     .nav-link-btn:hover,
     .nav-link-btn.activo {
-      background: linear-gradient(180deg, #228858 0%, #145c3a 100%);
+      background: linear-gradient(180deg, var(--verde-3d) 0%, var(--verde-oscuro-3d) 100%);
       border-color: var(--dorado-brillo);
       color: #ffffff;
     }
@@ -361,19 +366,19 @@
     }
 
     .btn-rojo {
-      background: linear-gradient(180deg, #dc2634 0%, #9e1420 100%);
+      background: linear-gradient(180deg, var(--rojo-3d) 0%, var(--rojo-oscuro-3d) 100%);
       color: #ffffff;
       box-shadow: 0 4px 0 #660b13;
     }
 
     .btn-verde {
-      background: linear-gradient(180deg, #1e8252 0%, #125435 100%);
+      background: linear-gradient(180deg, var(--verde-3d) 0%, var(--verde-oscuro-3d) 100%);
       color: #ffffff;
       box-shadow: 0 4px 0 #09331f;
     }
 
     .btn-dorado {
-      background: linear-gradient(180deg, #facc15 0%, #eab308 100%);
+      background: linear-gradient(180deg, var(--dorado-brillo) 0%, var(--dorado-3d) 100%);
       color: #1c1708;
       box-shadow: 0 4px 0 #a16207;
     }
@@ -391,7 +396,6 @@
       border: 1.5px solid #fda4af;
       box-shadow: 0 3px 0 #e11d48;
     }
-
     .controles-seleccion {
       display: grid;
       grid-template-columns: 1.15fr 0.85fr;
@@ -462,10 +466,10 @@
     }
 
     .filtro-pill.activo {
-      background: linear-gradient(180deg, #dc2634 0%, #9e1420 100%);
+      background: linear-gradient(180deg, var(--rojo-3d) 0%, var(--rojo-oscuro-3d) 100%);
       border-color: var(--rojo-oscuro-3d);
       color: #ffffff;
-      box-shadow: 0 3px 0 #660b13;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
     }
 
     .leyenda-grilla {
@@ -555,10 +559,10 @@
     }
 
     .num-btn.seleccionado {
-      background: linear-gradient(180deg, #dc2634 0%, #9b131e 100%);
+      background: linear-gradient(180deg, var(--rojo-3d) 0%, var(--rojo-oscuro-3d) 100%);
       border-color: var(--rojo-oscuro-3d);
       color: #ffffff;
-      box-shadow: 0 4px 0 #660b13;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
     }
 
     .num-btn.seleccionado .cartel-comprador-num {
@@ -659,14 +663,14 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: linear-gradient(180deg, #dc2634 0%, #9b131e 100%);
+      background: linear-gradient(180deg, var(--rojo-3d) 0%, var(--rojo-oscuro-3d) 100%);
       color: #ffffff;
       border-radius: 999px;
       padding: 5px 11px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
       font-weight: 800;
       font-size: 0.88rem;
-      box-shadow: 0 3px 0 #660b13;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.3);
     }
 
     .chip-quitar-x {
@@ -938,7 +942,7 @@
         <span class="esfera-3d esfera-roja"></span>
         <span class="esfera-3d esfera-dorada"></span>
       </span>
-      <span>🎄 ¡Feliz Navidad! Gran Rifa de Bicicleta Eléctrica 🎄</span>
+      <span id="textoGuirnaldaTop">🎄 ¡Feliz Navidad! Gran Rifa de Bicicleta Eléctrica 🎄</span>
       <span class="foco-navidad">
         <span class="esfera-3d esfera-dorada"></span>
         <span class="esfera-3d esfera-roja"></span>
@@ -951,7 +955,7 @@
   <header class="hero-navidad" id="inicio">
     <div class="contenedor">
       <div class="hero-top">
-        <span class="insignia-navidad">🎄🌲 Rifa Navideña 3D · 000 al 999</span>
+        <span class="insignia-navidad" id="insigniaTemaHero">🎄🌲 Rifa Navideña 3D · 000 al 999</span>
         <span class="estado-conexion" id="estadoConexion">
           <span class="punto-vivo"></span>
           <span>Global en vivo</span>
@@ -969,7 +973,7 @@
             <div class="chip-dato">Sorteo: <strong id="fechaSorteoChip">24 de diciembre</strong></div>
           </div>
           <div class="fila-rapida">
-            <a href="#seccion-numeros" class="btn btn-dorado">🎄 Elegir números</a>
+            <a href="#seccion-numeros" class="btn btn-dorado" id="btnHeroElegir">🎄 Elegir números</a>
             <a href="#seccion-participantes" class="btn btn-suave">📋 Participantes</a>
           </div>
         </div>
@@ -987,7 +991,7 @@
 
   <nav class="nav-secciones" aria-label="Navegación de la rifa">
     <div class="contenedor nav-scroll">
-      <a href="#seccion-numeros" class="nav-link-btn activo">🎄 Números</a>
+      <a href="#seccion-numeros" class="nav-link-btn activo" id="navBtnNumeros">🎄 Números</a>
       <a href="#seccion-carrito" class="nav-link-btn">🛒 Mi pedido</a>
       <a href="#seccion-participantes" class="nav-link-btn">📋 Participantes</a>
       <a href="#seccion-reglas" class="nav-link-btn">🎁 Pago y sorteo</a>
@@ -998,11 +1002,10 @@
   <main class="contenedor">
     <section class="bloque" id="seccion-numeros">
       <div class="tarjeta">
-        <h2 class="seccion-titulo">🎄 Elegí tus números (000 al 999)</h2>
+        <h2 class="seccion-titulo" id="tituloSeccionNumeros">🎄 Elegí tus números (000 al 999)</h2>
         <p class="seccion-bajada">
           Tocá un número libre para sumarlo o usá el azar. En cada número tomado ves el nombre y apellido.
         </p>
-
         <div class="controles-seleccion">
           <div class="campo-grupo">
             <label for="buscadorNumeroGrilla">Buscar número (ej. 014, 418, 777)</label>
@@ -1193,7 +1196,7 @@
     <section class="panel-dueno" id="panelOrganizador" aria-label="Panel del dueño">
       <div class="consulta-cabecera" style="margin-bottom: 10px;">
         <div>
-          <h2 class="seccion-titulo" style="margin: 0; color: var(--verde-3d);">🎄 Panel del Dueño</h2>
+          <h2 class="seccion-titulo" style="margin: 0; color: var(--verde-3d);" id="tituloPanelDueno">🎄 Panel del Dueño</h2>
           <p class="seccion-bajada" style="margin: 2px 0 0;">Ver compradores, agregar o quitar números y nombres, y editar la rifa.</p>
         </div>
         <button type="button" class="btn btn-suave" id="btnCerrarPanelDueno">Cerrar</button>
@@ -1293,10 +1296,54 @@
       </div>
 
       <div class="subseccion-admin">
-        <h3>Configurar rifa y pago</h3>
+        <h3>Configurar rifa, colores, fondos y textos festivos</h3>
         <div class="grid-dos">
           <div class="campo-grupo">
-            <label for="adminTituloRifa">Título</label>
+            <label for="adminTemaFestivo">Tema festivo / decoración</label>
+            <select id="adminTemaFestivo" class="selector">
+              <option value="navidad">Navidad 🎄</option>
+              <option value="reyes">Reyes Magos 👑</option>
+              <option value="personalizado">Personalizado / Sin tema fijo ✨</option>
+            </select>
+          </div>
+          <div class="campo-grupo">
+            <label for="adminEmojiWhatsapp">Emoji principal WhatsApp</label>
+            <input type="text" id="adminEmojiWhatsapp" class="entrada" placeholder="Ej. 👑 o 🎄 o 🎟️" maxlength="6" />
+          </div>
+          <div class="campo-grupo" style="grid-column: 1 / -1;">
+            <label for="adminTextoGuirnalda">Texto de la franja superior</label>
+            <input type="text" id="adminTextoGuirnalda" class="entrada" placeholder="Ej. 👑 ¡Feliz Día de Reyes! Gran Rifa 👑" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminInsigniaHero">Insignia / etiqueta superior</label>
+            <input type="text" id="adminInsigniaHero" class="entrada" placeholder="Ej. 👑 Rifa de Reyes · 000 al 999" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminLeyendaPremio">Leyenda debajo de la foto</label>
+            <input type="text" id="adminLeyendaPremio" class="entrada" placeholder="Ej. 👑 Bicicleta Eléctrica" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminColorFondo">Fondo de pantalla (color base)</label>
+            <input type="color" id="adminColorFondo" class="entrada" style="padding: 4px; min-height: 44px;" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminColorMatizFondo">Matiz / profundidad del fondo</label>
+            <input type="color" id="adminColorMatizFondo" class="entrada" style="padding: 4px; min-height: 44px;" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminColorPrincipal">Color principal (títulos y botones)</label>
+            <input type="color" id="adminColorPrincipal" class="entrada" style="padding: 4px; min-height: 44px;" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminColorSecundario">Color secundario (franja y acento)</label>
+            <input type="color" id="adminColorSecundario" class="entrada" style="padding: 4px; min-height: 44px;" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminColorAcento">Color dorado / destacado</label>
+            <input type="color" id="adminColorAcento" class="entrada" style="padding: 4px; min-height: 44px;" />
+          </div>
+          <div class="campo-grupo">
+            <label for="adminTituloRifa">Título principal de la rifa</label>
             <input type="text" id="adminTituloRifa" class="entrada" />
           </div>
           <div class="campo-grupo">
@@ -1339,6 +1386,8 @@
 
         <div class="fila-rapida" style="margin-top: 12px;">
           <button type="button" class="btn btn-rojo" id="btnGuardarConfigRifa">Guardar cambios</button>
+          <button type="button" class="btn btn-dorado" id="btnPresetReyes">👑 Preset Reyes</button>
+          <button type="button" class="btn btn-suave" id="btnPresetNavidad">🎄 Preset Navidad</button>
           <button type="button" class="btn btn-suave" id="btnExportarRespaldo">📋 Copiar respaldo</button>
         </div>
         <div class="mensaje-sistema" id="mensajePanelAdmin" role="status" aria-live="polite"></div>
@@ -1348,7 +1397,7 @@
 
   <footer class="pie-sitio">
     <div class="contenedor pie-flex">
-      <span>🎄 Gran Rifa Navideña · 000 al 999</span>
+      <span id="textoPieRifa">🎄 Gran Rifa Navideña · 000 al 999</span>
       <button type="button" class="btn btn-suave" id="btnAccesoOrganizadorFooter" style="min-height: 34px; padding: 5px 11px; font-size: 0.82rem;">
         🔐 Dueño
       </button>
@@ -1399,20 +1448,22 @@
         <button type="button" class="btn btn-verde" id="btnValidarClave">Entrar</button>
       </div>
     </div>
-    <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 
   <script>
     (function () {
-    const FIREBASE_CONFIG = {
-  apiKey: "AIzaSyDcgjN_BeN18E0Gx_wIhGm3Npw8eoY7Bso",
-  authDomain: "granrifa-50433.firebaseapp.com",
-  databaseURL: "https://granrifa-50433-default-rtdb.firebaseio.com",
-  projectId: "granrifa-50433",
-  storageBucket: "granrifa-50433.firebasestorage.app",
-  messagingSenderId: "715967841388",
-  appId: "1:715967841388:web:48edc743f3f8dd456ee12e"
-};
+      const FIREBASE_CONFIG = {
+        apiKey: "AIzaSyDcgjN_BeN18E0Gx_wIhGm3Npw8eoY7Bso",
+        authDomain: "granrifa-50433.firebaseapp.com",
+        databaseURL: "https://granrifa-50433-default-rtdb.firebaseio.com",
+        projectId: "granrifa-50433",
+        storageBucket: "granrifa-50433.firebasestorage.app",
+        messagingSenderId: "715967841388",
+        appId: "1:715967841388:web:48edc743f3f8dd456ee12e"
+      };
 
       const DB_RUTA_BASE = "rifaNavidenaBici2026";
       const ADMIN_PASSWORD = "C.F2026";
@@ -1424,6 +1475,15 @@
         precioNumero: 5000,
         fechaSorteo: "24 de diciembre",
         leyendaPremio: "🎄 Bicicleta Eléctrica 3D",
+        insigniaHero: "🎄🌲 Rifa Navideña 3D · 000 al 999",
+        textoGuirnalda: "🎄 ¡Feliz Navidad! Gran Rifa de Bicicleta Eléctrica 🎄",
+        emojiWhatsapp: "🎄",
+        temaFestivo: "navidad",
+        colorFondo: "#123626",
+        colorMatizFondo: "#0b2318",
+        colorPrincipal: "#c81e2b",
+        colorSecundario: "#176b43",
+        colorAcento: "#eab308",
         whatsappDestino: "5492223000000",
         aliasCbu: "BICI.NAVIDAD.2026",
         titularPago: "Organización Rifa Navideña",
@@ -1464,6 +1524,63 @@
           .replace(/</g, "&lt;")
           .replace(/>/g, "&gt;")
           .replace(/"/g, "&quot;");
+      }
+
+      function oscurecerHex(hex, porcentaje) {
+        const limpio = String(hex || "").replace("#", "");
+        if (limpio.length !== 6) return hex || "#0b2318";
+        const factor = 1 - Math.max(0, Math.min(0.9, porcentaje || 0));
+        const r = Math.max(0, Math.min(255, Math.round(parseInt(limpio.slice(0, 2), 16) * factor)));
+        const g = Math.max(0, Math.min(255, Math.round(parseInt(limpio.slice(2, 4), 16) * factor)));
+        const b = Math.max(0, Math.min(255, Math.round(parseInt(limpio.slice(4, 6), 16) * factor)));
+        return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+      }
+
+      function aclararHex(hex, porcentaje) {
+        const limpio = String(hex || "").replace("#", "");
+        if (limpio.length !== 6) return hex || "#fde047";
+        const f = Math.max(0, Math.min(0.9, porcentaje || 0));
+        const r0 = parseInt(limpio.slice(0, 2), 16);
+        const g0 = parseInt(limpio.slice(2, 4), 16);
+        const b0 = parseInt(limpio.slice(4, 6), 16);
+        const r = Math.min(255, Math.round(r0 + (255 - r0) * f));
+        const g = Math.min(255, Math.round(g0 + (255 - g0) * f));
+        const b = Math.min(255, Math.round(b0 + (255 - b0) * f));
+        return "#" + [r, g, b].map((v) => v.toString(16).padStart(2, "0")).join("");
+      }
+
+      function aplicarTemaVisualConfig(cfg) {
+        const root = document.documentElement.style;
+        const fondo = cfg.colorFondo || "#123626";
+        const matiz = cfg.colorMatizFondo || "#0b2318";
+        const principal = cfg.colorPrincipal || "#c81e2b";
+        const secundario = cfg.colorSecundario || "#176b43";
+        const acento = cfg.colorAcento || "#eab308";
+
+        root.setProperty("--bg-noche-suave", fondo);
+        root.setProperty("--bg-noche-profundo", matiz);
+        root.setProperty("--rojo-3d", principal);
+        root.setProperty("--rojo-oscuro-3d", oscurecerHex(principal, 0.32));
+        root.setProperty("--verde-3d", secundario);
+        root.setProperty("--verde-oscuro-3d", oscurecerHex(secundario, 0.35));
+        root.setProperty("--dorado-3d", acento);
+        root.setProperty("--dorado-brillo", aclararHex(acento, 0.38));
+        root.setProperty("--hero-grad-1", aclararHex(principal, 0.08));
+        root.setProperty("--hero-grad-2", oscurecerHex(principal, 0.22));
+        root.setProperty("--hero-grad-3", oscurecerHex(secundario, 0.18));
+        root.setProperty("--guirnalda-grad-1", aclararHex(secundario, 0.12));
+        root.setProperty("--guirnalda-grad-2", oscurecerHex(secundario, 0.25));
+
+        const emojiTema = cfg.temaFestivo === "reyes" ? "👑" : cfg.temaFestivo === "personalizado" ? "✨" : "🎄";
+        const btnHero = document.getElementById("btnHeroElegir");
+        const navNums = document.getElementById("navBtnNumeros");
+        const titNums = document.getElementById("tituloSeccionNumeros");
+        const titDueno = document.getElementById("tituloPanelDueno");
+
+        if (btnHero) btnHero.textContent = `${emojiTema} Elegir números`;
+        if (navNums) navNums.textContent = `${emojiTema} Números`;
+        if (titNums) titNums.textContent = `${emojiTema} Elegí tus números (000 al 999)`;
+        if (titDueno) titDueno.textContent = `${emojiTema} Panel del Dueño`;
       }
 
       function getSvgBicicletaNavidena() {
@@ -1607,12 +1724,20 @@
 
       function renderizarCabeceraYDatos() {
         const cfg = appStore.config;
+        aplicarTemaVisualConfig(cfg);
         document.title = `${cfg.titulo} — 000 al 999`;
         document.getElementById("tituloRifa").textContent = cfg.titulo;
         document.getElementById("descripcionRifa").textContent = cfg.descripcion;
         document.getElementById("precioNumeroChip").textContent = formatearPesos(cfg.precioNumero);
         document.getElementById("fechaSorteoChip").textContent = cfg.fechaSorteo;
-        document.getElementById("leyendaPremio").textContent = cfg.leyendaPremio || "🎄 Bicicleta Eléctrica 3D";
+        document.getElementById("leyendaPremio").textContent = cfg.leyendaPremio || "Bicicleta Eléctrica";
+
+        const elGuirnalda = document.getElementById("textoGuirnaldaTop");
+        const elInsignia = document.getElementById("insigniaTemaHero");
+        const elPie = document.getElementById("textoPieRifa");
+        if (elGuirnalda) elGuirnalda.textContent = cfg.textoGuirnalda || cfg.titulo;
+        if (elInsignia) elInsignia.textContent = cfg.insigniaHero || `${cfg.titulo} · 000 al 999`;
+        if (elPie) elPie.textContent = `${cfg.titulo} · 000 al 999`;
 
         document.getElementById("textoAliasCbu").textContent = cfg.aliasCbu || "-";
         document.getElementById("textoTitular").textContent = cfg.titularPago || "-";
@@ -1954,7 +2079,7 @@
       enlazarEventosGrilla();
     })();
   </script>
-<script>
+  <script>
     (function () {
       const ref = window.__RIFA_APP__;
       if (!ref) return;
@@ -2228,9 +2353,10 @@
           renderizarTodo();
 
           const cfg = appStore.config;
+          const emojiWa = cfg.emojiWhatsapp || (cfg.temaFestivo === "reyes" ? "👑" : cfg.temaFestivo === "personalizado" ? "🎟️" : "🎄");
           const telDestino = String(cfg.whatsappDestino || "").replace(/\D/g, "");
           const textoWhatsapp = [
-            `🎄 *Reserva Rifa Navideña — ${cfg.titulo}*`,
+            `${emojiWa} *Reserva — ${cfg.titulo}*`,
             `👤 *Nombre y Apellido:* ${nombre}`,
             `📍 *Localidad:* ${localidad}`,
             `📞 *Teléfono:* ${telefono}`,
@@ -2656,6 +2782,16 @@
         const cfg = appStore.config;
         const activeId = document.activeElement ? document.activeElement.id : "";
         const campos = {
+          adminTemaFestivo: cfg.temaFestivo || "navidad",
+          adminEmojiWhatsapp: cfg.emojiWhatsapp || "🎄",
+          adminTextoGuirnalda: cfg.textoGuirnalda || "",
+          adminInsigniaHero: cfg.insigniaHero || "",
+          adminLeyendaPremio: cfg.leyendaPremio || "",
+          adminColorFondo: cfg.colorFondo || "#123626",
+          adminColorMatizFondo: cfg.colorMatizFondo || "#0b2318",
+          adminColorPrincipal: cfg.colorPrincipal || "#c81e2b",
+          adminColorSecundario: cfg.colorSecundario || "#176b43",
+          adminColorAcento: cfg.colorAcento || "#eab308",
           adminTituloRifa: cfg.titulo || "",
           adminPrecioNumero: cfg.precioNumero || 5000,
           adminWhatsappDestino: cfg.whatsappDestino || "",
@@ -2921,11 +3057,70 @@
         });
       }
 
+      function aplicarPresetFestivoFormulario(tipo) {
+        if (tipo === "reyes") {
+          document.getElementById("adminTemaFestivo").value = "reyes";
+          document.getElementById("adminEmojiWhatsapp").value = "👑";
+          document.getElementById("adminTextoGuirnalda").value = "👑 ¡Feliz Día de Reyes! Gran Rifa 👑";
+          document.getElementById("adminInsigniaHero").value = "👑✨ Gran Rifa de Reyes · 000 al 999";
+          document.getElementById("adminLeyendaPremio").value = "👑 Bicicleta Eléctrica";
+          document.getElementById("adminTituloRifa").value = "Gran Rifa de Reyes: Bicicleta Eléctrica";
+          document.getElementById("adminFechaSorteo").value = "6 de enero";
+          document.getElementById("adminColorFondo").value = "#1e1b4b";
+          document.getElementById("adminColorMatizFondo").value = "#0f172a";
+          document.getElementById("adminColorPrincipal").value = "#4f46e5";
+          document.getElementById("adminColorSecundario").value = "#0284c7";
+          document.getElementById("adminColorAcento").value = "#f59e0b";
+        } else {
+          document.getElementById("adminTemaFestivo").value = "navidad";
+          document.getElementById("adminEmojiWhatsapp").value = "🎄";
+          document.getElementById("adminTextoGuirnalda").value = "🎄 ¡Feliz Navidad! Gran Rifa de Bicicleta Eléctrica 🎄";
+          document.getElementById("adminInsigniaHero").value = "🎄🌲 Rifa Navideña 3D · 000 al 999";
+          document.getElementById("adminLeyendaPremio").value = "🎄 Bicicleta Eléctrica 3D";
+          document.getElementById("adminTituloRifa").value = "Rifa Navideña: Bicicleta Eléctrica";
+          document.getElementById("adminFechaSorteo").value = "24 de diciembre";
+          document.getElementById("adminColorFondo").value = "#123626";
+          document.getElementById("adminColorMatizFondo").value = "#0b2318";
+          document.getElementById("adminColorPrincipal").value = "#c81e2b";
+          document.getElementById("adminColorSecundario").value = "#176b43";
+          document.getElementById("adminColorAcento").value = "#eab308";
+        }
+        previsualizarColoresEnVivo();
+      }
+
+      function previsualizarColoresEnVivo() {
+        const tempCfg = {
+          ...appStore.config,
+          temaFestivo: document.getElementById("adminTemaFestivo").value,
+          emojiWhatsapp: document.getElementById("adminEmojiWhatsapp").value,
+          textoGuirnalda: document.getElementById("adminTextoGuirnalda").value,
+          insigniaHero: document.getElementById("adminInsigniaHero").value,
+          leyendaPremio: document.getElementById("adminLeyendaPremio").value,
+          colorFondo: document.getElementById("adminColorFondo").value,
+          colorMatizFondo: document.getElementById("adminColorMatizFondo").value,
+          colorPrincipal: document.getElementById("adminColorPrincipal").value,
+          colorSecundario: document.getElementById("adminColorSecundario").value,
+          colorAcento: document.getElementById("adminColorAcento").value
+        };
+        appStore.config = tempCfg;
+        renderizarTodo();
+      }
+
       async function guardarConfiguracionRifa() {
         const msgAdmin = document.getElementById("mensajePanelAdmin");
         const nuevaConfig = {
           ...appStore.config,
-          titulo: String(document.getElementById("adminTituloRifa").value || "").trim() || "Rifa Navideña: Bicicleta Eléctrica",
+          temaFestivo: document.getElementById("adminTemaFestivo").value || "navidad",
+          emojiWhatsapp: String(document.getElementById("adminEmojiWhatsapp").value || "").trim() || "🎟️",
+          textoGuirnalda: String(document.getElementById("adminTextoGuirnalda").value || "").trim(),
+          insigniaHero: String(document.getElementById("adminInsigniaHero").value || "").trim(),
+          leyendaPremio: String(document.getElementById("adminLeyendaPremio").value || "").trim(),
+          colorFondo: document.getElementById("adminColorFondo").value || "#123626",
+          colorMatizFondo: document.getElementById("adminColorMatizFondo").value || "#0b2318",
+          colorPrincipal: document.getElementById("adminColorPrincipal").value || "#c81e2b",
+          colorSecundario: document.getElementById("adminColorSecundario").value || "#176b43",
+          colorAcento: document.getElementById("adminColorAcento").value || "#eab308",
+          titulo: String(document.getElementById("adminTituloRifa").value || "").trim() || "Gran Rifa",
           precioNumero: Math.max(1, Number(document.getElementById("adminPrecioNumero").value) || 5000),
           whatsappDestino: String(document.getElementById("adminWhatsappDestino").value || "").trim(),
           fechaSorteo: String(document.getElementById("adminFechaSorteo").value || "").trim(),
@@ -2998,6 +3193,24 @@
             navigator.clipboard.writeText(alias).catch(() => {});
           }
         });
+
+        [
+          "adminColorFondo",
+          "adminColorMatizFondo",
+          "adminColorPrincipal",
+          "adminColorSecundario",
+          "adminColorAcento",
+          "adminTemaFestivo"
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.addEventListener("input", previsualizarColoresEnVivo);
+            el.addEventListener("change", previsualizarColoresEnVivo);
+          }
+        });
+
+        document.getElementById("btnPresetReyes").addEventListener("click", () => aplicarPresetFestivoFormulario("reyes"));
+        document.getElementById("btnPresetNavidad").addEventListener("click", () => aplicarPresetFestivoFormulario("navidad"));
 
         const buscadorDuenoEl = document.getElementById("buscadorListadoDueno");
         const filtroDuenoEl = document.getElementById("filtroEstadoDueno");
