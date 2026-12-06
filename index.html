@@ -564,10 +564,11 @@
       color: #ffffff;
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.35);
     }
-
-    .num-btn.seleccionado .cartel-comprador-num {
-      background: rgba(255, 255, 255, 0.22);
-      color: #ffffff;
+   .num-btn.pagado .num-digito,
+    .num-btn.pagado .cartel-comprador-num {
+      text-decoration: line-through;
+      text-decoration-thickness: 2px;
+      opacity: 0.82;
     }
 
     .num-btn.reservado {
@@ -1784,14 +1785,18 @@
             btn.classList.add("seleccionado");
             btn.setAttribute("aria-pressed", "true");
             cartelTexto = "Elegido";
-          } else if (status === "reservado") {
+      } else if (status === "reservado") {
             btn.classList.add("reservado");
-            cartelTexto = info.nombre ? info.nombre.trim() : "Reservado";
-            btn.title = `${clave} · Reservado por ${cartelTexto}`;
+            cartelTexto = appStore.panelDesbloqueado && info.nombre ? info.nombre.trim() : "Reservado";
+            btn.title = appStore.panelDesbloqueado && info.nombre
+              ? `${clave} · Reservado por ${info.nombre.trim()}`
+              : `${clave} · Reservado`;
           } else if (status === "pagado") {
             btn.classList.add("pagado");
-            cartelTexto = info.nombre ? info.nombre.trim() : "Pagado";
-            btn.title = `${clave} · Pagado por ${cartelTexto}`;
+            cartelTexto = appStore.panelDesbloqueado && info.nombre ? info.nombre.trim() : "Pagado";
+            btn.title = appStore.panelDesbloqueado && info.nombre
+              ? `${clave} · Pagado por ${info.nombre.trim()}`
+              : `${clave} · Pagado`;
           } else {
             btn.classList.add("libre");
             btn.setAttribute("aria-pressed", "false");
@@ -1833,6 +1838,12 @@
 
         const estadoTexto = info.status === "pagado" ? "PAGADO" : "RESERVADO";
         titulo.textContent = `Número ${clave} — ${estadoTexto}`;
+        if (!appStore.panelDesbloqueado) {
+          cuerpo.innerHTML = `<div>Este número ya se encuentra <strong>${estadoTexto.toLowerCase()}</strong>. Solo el organizador ve los datos del comprador.</div>`;
+          otrosCont.innerHTML = "";
+          tarjeta.classList.add("visible");
+          return;
+        }
 
         const nombre = info.nombre || "Sin nombre";
         const localidad = info.localidad || "-";
@@ -2164,6 +2175,39 @@
       function renderizarTablaParticipantes() {
         const tbody = document.getElementById("cuerpoTablaParticipantes");
         if (!tbody) return;
+        if (!appStore.panelDesbloqueado) {
+          const ocupados = [];
+          for (let i = 0; i < 1000; i++) {
+            const clave = formatearTresDigitos(i);
+            const info = appStore.numeros[clave];
+            if (info && info.status !== "libre") {
+              ocupados.push({ num: clave, status: info.status });
+            }
+          }
+          if (ocupados.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="5" style="color: var(--texto-muted);">Todavía no hay números ocupados.</td></tr>`;
+            return;
+          }
+          tbody.innerHTML = ocupados
+            .map((item) => {
+              const esPag = item.status === "pagado";
+              const badge = esPag
+                ? `<span class="etiqueta-estado etiqueta-pagado" style="text-decoration: line-through;">Pagado</span>`
+                : `<span class="etiqueta-estado etiqueta-reservado">Reservado</span>`;
+              const numEstilo = esPag ? "text-decoration: line-through; opacity: 0.8;" : "";
+              return `
+                <tr>
+                  <td><span style="color: var(--texto-muted);">Ocupado</span></td>
+                  <td>-</td>
+                  <td>-</td>
+                  <td><span style="font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-weight: 800; ${numEstilo}">${item.num}</span></td>
+                  <td>${badge}</td>
+                </tr>
+              `;
+            })
+            .join("");
+          return;
+        }
 
         const q = String(document.getElementById("buscadorParticipantes").value || "")
           .trim()
